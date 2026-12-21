@@ -20,9 +20,9 @@ The node name (`ritto-intercom`) and the entity names of ritto-esp are unchanged
 Home Assistant automations written for ritto-esp keep working; the new entities come on
 top.
 
-Validated with ESPHome 2026.8.2 and 2026.11.0 (`esphome config`). Compiled with ESPHome
-2026.11.0 (ESP-IDF 5.5.6): the image takes 866 kB, 47 % of the 1.75 MB app partition, so
-OTA updates have room; RAM use is 32 %. The only warning is ESPHome's note on the OTA
+Validated with ESPHome 2026.8.2, 2026.11.0 and 2026.12.2 (`esphome config`). Compiled with
+ESPHome 2026.12.2 (ESP-IDF 6.1.1): the image takes 863 kB, 47 % of the 1.75 MB app partition,
+so OTA updates have room; RAM use is 32 %. The only warning is ESPHome's note on the OTA
 password (see [Security](#security)).
 <!-- TODO after testing: "Built and flashed with ESPHome <version> on BellBridge v2.0." -->
 
@@ -106,6 +106,6 @@ on the network can press **Open Door** or switch on **Auto Open**. Firmware upda
 Wi-Fi need `ota_password`, so no other device can load its own firmware. ESPHome 2026.9
 and later can also encrypt OTA updates with the API key (`encryption: {}` under `ota:`),
 but older versions, including older ESPHome Builder add-ons, reject that option, so the
-configuration uses the password. ESPHome 2026.11 warns that the password costs flash and
-RAM; once your ESPHome is 2026.9 or later, you can replace the `password:` line with
+configuration uses the password. ESPHome 2026.11 and later warn that the password costs flash
+and RAM; once your ESPHome is 2026.9 or later, you can replace the `password:` line with
 `encryption: {}` and drop `ota_password`.

@@ -5570,7 +5570,7 @@
 				)
 			)
 		)
-		(property "Description" "Samsung CL05B104KO5NNNC LCSC C1525"
+		(property "Description" "Murata GRM155R71C104KA88D LCSC C71629"
 			(at 142.24 91.44 0)
 			(hide yes)
 			(effects
@@ -5694,7 +5694,7 @@
 				)
 			)
 		)
-		(property "Description" "Samsung CL10A106KP8NNNC LCSC C19702"
+		(property "Description" "CCTC TCC0603X5R106K250CT LCSC C7393892"
 			(at 76.2 152.4 0)
 			(hide yes)
 			(effects
@@ -5756,7 +5756,7 @@
 				)
 			)
 		)
-		(property "Description" "Samsung CL05B104KO5NNNC LCSC C1525"
+		(property "Description" "Murata GRM155R71C104KA88D LCSC C71629"
 			(at 86.36 152.4 0)
 			(hide yes)
 			(effects
@@ -5818,7 +5818,7 @@
 				)
 			)
 		)
-		(property "Description" "Samsung CL10A106KP8NNNC LCSC C19702"
+		(property "Description" "CCTC TCC0603X5R106K250CT LCSC C7393892"
 			(at 127 152.4 0)
 			(hide yes)
 			(effects
@@ -5880,7 +5880,7 @@
 				)
 			)
 		)
-		(property "Description" "Samsung CL05B104KO5NNNC LCSC C1525"
+		(property "Description" "Murata GRM155R71C104KA88D LCSC C71629"
 			(at 223.52 83.82 0)
 			(hide yes)
 			(effects
@@ -5942,7 +5942,7 @@
 				)
 			)
 		)
-		(property "Description" "Samsung CL10A226MQ8NRNC LCSC C59461"
+		(property "Description" "Samsung CL10A226MQ8NRNE LCSC C159801"
 			(at 236.22 83.82 0)
 			(hide yes)
 			(effects
@@ -6064,7 +6064,7 @@
 				)
 			)
 		)
-		(property "Description" "Samsung CL10A106KP8NNNC LCSC C19702"
+		(property "Description" "CCTC TCC0603X5R106K250CT LCSC C7393892"
 			(at 170.18 101.6 0)
 			(hide yes)
 			(effects
@@ -6732,7 +6732,7 @@
 				)
 			)
 		)
-		(property "Description" "Panasonic ERJ-P06F1501V LCSC C543553"
+		(property "Description" "Vishay CRCW08051K50FKEAHP LCSC C2078268"
 			(at 325.12 129.54 0)
 			(hide yes)
 			(effects
@@ -6792,7 +6792,7 @@
 				)
 			)
 		)
-		(property "Description" "Panasonic ERJ-P06F1501V LCSC C543553"
+		(property "Description" "Vishay CRCW08051K50FKEAHP LCSC C2078268"
 			(at 325.12 175.26 0)
 			(hide yes)
 			(effects

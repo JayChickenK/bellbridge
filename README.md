@@ -36,7 +36,8 @@ libraries.
 | --- | --- |
 | ![BellBridge top side](docs/images/render-top.png) | ![BellBridge bottom side](docs/images/render-bottom.png) |
 
-These two renders show the bare board, pads and silkscreen without the parts.
+The same model from straight above and below; [this picture](hardware/plots/parts.svg) names
+every part.
 
 ## Features
 

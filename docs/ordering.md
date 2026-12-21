@@ -73,10 +73,11 @@ The module is moisture sensitive (MSL 3: solder within 168 h of opening the bag)
 rated for a single reflow pass with a 235–250 °C peak. All SMD parts are on the top side,
 so it goes through one reflow; J1 is soldered afterwards.
 
-Alternatives: equivalent resistors and capacitors are fine (same value, size, rating and
-dielectric; R2/R3 stay 0805 and at least 0.5 W, such as KOA SG73P2ATTD1501F). Do not accept
-substitutes for U1, U3, OK1–OK3, J1 or J2 (J2's land follows HRO's drawing). The BOM's
-"Customer Reply" column says this for every line.
+Alternatives: equivalent resistors (same value, size and rating) and capacitors (same value,
+size and dielectric, same or higher voltage) are fine. R2/R3 stay 0805 and at least 0.5 W,
+such as Panasonic ERJ-P06F1501V or KOA SG73P2ATTD1501F. For U2, Diodes' AP7366-33W5-7 has
+the same pinout. Do not accept substitutes for U1, U3, OK1–OK3, J1 or J2 (J2's land follows
+HRO's drawing). The BOM's "Customer Reply" column says this for every line.
 
 ## Remarks for PCBWay
 
@@ -94,7 +95,8 @@ if PCBWay makes one.
 The CPL uses KiCad's rotation (counter-clockwise, Y up). Its origin is the board's
 lower-left corner. PCBWay's library
 may use a different zero orientation, so check every polarised part in the assembly
-preview:
+preview. The [picture with the part names](../hardware/plots/parts.svg) shows where each
+part sits and where its pin-1 dot is:
 
 - **U1 (module):** upright, antenna toward the **top** edge of the top view and 5.2 mm
   past it; pin 1 at the silkscreen dot at the upper left of the module. The 0.5 mm dot on
@@ -110,12 +112,18 @@ preview:
 
 ## Part availability
 
-Every BOM line carries manufacturer, MPN and LCSC number ("Vendor Part #"; U3 is C15999,
-R2/R3 are C543553). On 2026-11-25 LCSC had no stock of two parts: the Panasonic
-ERJ-P06F1501V for R2/R3 and the Samsung CL10A106KP8NNNC (10 µF) for C1, C3 and C6; every
-other line was in stock. PCBWay buys through its own channels. If they report a shortage,
-approve only equivalents as listed above (for R2/R3 KOA's SG73P2ATTD1501F, for C1/C3/C6 any
-10 µF 10 V X5R 0603), or supply the part yourself.
+Every BOM line carries manufacturer, MPN and LCSC number ("Vendor Part #"). On 2026-12-21
+LCSC had all 13 lines in stock. Three are worth a look before you order:
+
+| Ref | Part | Stock | If it runs out |
+| --- | --- | --- | --- |
+| U2 | AP2112K-3.3TRG1 (C51118) | 20 | Diodes AP7366-33W5-7 (C526385, 3,965 in stock) |
+| U1 | ESP32-C6-MINI-1-N4 (C5736265) | 881 | no substitute |
+| R2, R3 | Vishay CRCW08051K50FKEAHP (C2078268) | 2,500 | any 1.5 kΩ 0805 with at least 0.5 W, such as Panasonic ERJ-P06F1501V or KOA SG73P2ATTD1501F |
+
+Every other line had more than 27,000. Stock can change within hours, and PCBWay also buys
+through its own channels. If they report a shortage, approve only equivalents as listed
+above, or supply the part yourself.
 
 <!-- TODO after ordering: note what you ordered (quantity, finish), price, lead time, and any
 questions PCBWay's engineers asked, so others can order the same way. -->

@@ -46,12 +46,15 @@
 # Optocouplers Toshiba TLP293 (SO4, 1.27 mm pitch, CTR rank GB) instead of the LTV-357T-C:
 # the column is 3.6 mm pitch and ends higher, GPIO18 leaves the module through a via, the
 # barrier step moved up to 17.15 mm and the board to 27.5 x 23.3 mm; R1 150 ohm.
-# R2/R3 in 0805 (Panasonic ERJ-P06F1501V, 0.5 W anti-surge) instead of 1210: no via fits
+# R2/R3 in 0805 (0.5 W, pulse-proof thick film) instead of 1210: no via fits
 # between their pads any more, so route() draws the bus side, and the board's lower part
 # moved up 0.5 mm, to 27.5 x 22.8 mm. Ground pads close together share one via (OK1/OK2/R6,
 # C5/U1.1, C6/U1.11, C7/U1.14), R10 grounds into J2's shell lug, and the VBUS via sits
 # between C7 and U3, so CC1 runs on the front. 3V3 and VBUS keep TP_POWER_GAP from the
 # test pads.
+# v2.0, parts list of 2026-12-21: other part numbers for R2/R3 and all capacitors, as LCSC had
+# none or hardly any of the first ones. Same values, sizes and footprints, at least the same
+# ratings; the copper is unchanged. render_parts() draws plots/parts.svg, the part names.
 
 from __future__ import annotations
 
@@ -621,13 +624,13 @@ def place_all():
     r4 = (-0.93, -0.47, 0.93, 0.47)
     c4 = (-0.91, -0.46, 0.91, 0.46)
     r8 = (-1.68, -0.95, 1.68, 0.95)
-    pan = ("smd", "Panasonic", "ERJ-P06F1501V", "C543553", r8)
+    res_in = ("smd", "Vishay", "CRCW08051K50FKEAHP", "C2078268", r8)
     # Input resistors under the optocoupler column, each with its bus-side pad right above its
     # terminal pin, their pads 0.25 mm below the LED_FLOOR track that runs along the barrier
-    # step (see route()). 0805 anti-surge thick film, 0.5 W at 70 C (see the hardware README).
+    # step (see route()). 0805 pulse-proof thick film, 0.5 W at 70 C (see the hardware README).
     yr = round(YK + ISO_HALF + 1.25, 3)
-    add_part("R3", "1.5k 0.5W", "R_0805", 19.50, yr, 0, r0805_pads("LED_FLOOR", "FLOOR"), *pan)
-    add_part("R2", "1.5k 0.5W", "R_0805", 23.87, yr, 180, r0805_pads("LED_CHIME", "CHIME"), *pan)
+    add_part("R3", "1.5k 0.5W", "R_0805", 19.50, yr, 0, r0805_pads("LED_FLOOR", "FLOOR"), *res_in)
+    add_part("R2", "1.5k 0.5W", "R_0805", 23.87, yr, 180, r0805_pads("LED_CHIME", "CHIME"), *res_in)
     # CC pull-downs above the receptacle's pad row, CC1 left of the ESD array's VBUS capacitor,
     # CC2 right of the D+/D- pair.
     add_part("R7", "5.1k", "R_0402", round(j2x - 4.95, 3), 19.15, 0, r0402_pads("GND_MCU", "CC1"), "smd", uni, "0402WGF5101TCE", "C25905", r4)
@@ -650,26 +653,28 @@ def place_all():
     # the 3V3 pin), then the EN network beside pin 8: 10k and 10 uF (C1's part), about 0.1 s of
     # reset delay; Espressif gives 10k + 1 uF as values to adjust to the power-up timing. The
     # 3V3 trunk runs between this column and the board edge, so EN reaches its parts straight.
-    sam = "Samsung"
-    add_part("C5", "100nF", "C_0402", 1.70, 7.30, 90, c0402_pads("3V3", "GND_MCU"), "smd", sam, "CL05B104KO5NNNC", "C1525", c4)
-    add_part("C2", "22uF", "C_0603", 1.70, 10.20, 270, c0603_pads("3V3", "GND_MCU"), "smd", sam, "CL10A226MQ8NRNC", "C59461", c6)
+    cer100n = ("smd", "Murata", "GRM155R71C104KA88D", "C71629", c4)
+    cer10u = ("smd", "CCTC", "TCC0603X5R106K250CT", "C7393892", c6)
+    cer22u = ("smd", "Samsung", "CL10A226MQ8NRNE", "C159801", c6)
+    add_part("C5", "100nF", "C_0402", 1.70, 7.30, 90, c0402_pads("3V3", "GND_MCU"), *cer100n)
+    add_part("C2", "22uF", "C_0603", 1.70, 10.20, 270, c0603_pads("3V3", "GND_MCU"), *cer22u)
     add_part("R8", "10k", "R_0402", 1.70, 12.70, 90, r0402_pads("EN", "3V3"), "smd", uni, "0402WGF1002TCE", "C25744", r4)
-    add_part("C6", "10uF", "C_0603", 1.70, 15.15, 270, c0603_pads("EN", "GND_MCU"), "smd", sam, "CL10A106KP8NNNC", "C19702", c6)
+    add_part("C6", "10uF", "C_0603", 1.70, 15.15, 270, c0603_pads("EN", "GND_MCU"), *cer10u)
     # Lower left corner: the regulator's output capacitor, the regulator (VOUT up toward the
     # trunk, VIN and EN down toward its input capacitors) and the input capacitors.
-    add_part("C3", "10uF", "C_0603", 1.70, 18.15, 90, c0603_pads("3V3", "GND_MCU"), "smd", sam, "CL10A106KP8NNNC", "C19702", c6)
+    add_part("C3", "10uF", "C_0603", 1.70, 18.15, 90, c0603_pads("3V3", "GND_MCU"), *cer10u)
     add_part(
         "U2", "AP2112K-3.3", "SOT-23-5",
         2.40, 21.70, 90, sot23_5_pads("VBUS", "GND_MCU", "VBUS", "3V3"),
         "smd", "Diodes Incorporated", "AP2112K-3.3TRG1", "C51118",
         (-2.05, -1.84, 2.05, 1.7),
     )
-    add_part("C4", "100nF", "C_0402", 0.90, 25.20, 90, c0402_pads("GND_MCU", "VBUS"), "smd", sam, "CL05B104KO5NNNC", "C1525", c4)
-    add_part("C1", "10uF", "C_0603", 2.80, 25.50, 90, c0603_pads("GND_MCU", "VBUS"), "smd", sam, "CL10A106KP8NNNC", "C19702", c6)
+    add_part("C4", "100nF", "C_0402", 0.90, 25.20, 90, c0402_pads("GND_MCU", "VBUS"), *cer100n)
+    add_part("C1", "10uF", "C_0603", 2.80, 25.50, 90, c0603_pads("GND_MCU", "VBUS"), *cer10u)
     # 100 nF from U3's VBUS pin to ground, as in ST's USBLC6-2 layout (datasheet figure 18): a
     # positive hit on D+/D- leaves through U3's upper diodes into VBUS. In line with U3's VBUS
     # pin, far enough left that the VBUS via fits between the two with 0.15 mm of mask to each.
-    add_part("C7", "100nF", "C_0402", round(j2x - 3.155, 3), 17.90, 180, c0402_pads("VBUS", "GND_MCU"), "smd", sam, "CL05B104KO5NNNC", "C1525", c4)
+    add_part("C7", "100nF", "C_0402", round(j2x - 3.155, 3), 17.90, 180, c0402_pads("VBUS", "GND_MCU"), *cer100n)
     # Download-mode test pads on the back, under the module beside its GPIO9 pin: bridge BOOT to
     # GND while plugging in.
     tp = (-1.0, -1.0, 1.0, 1.0)
@@ -2434,12 +2439,12 @@ DESCRIPTION = {
     "TYPE-C-31-M-12": "USB-C receptacle 16P, SMD with through-hole shell lugs",
     "TLP293(GB-TPL,E": "Optocoupler SO4, transistor output, CTR rank GB (100-600 %), 80 V",
     "0402WGF1500TCE": "Resistor 150 ohm 1 % 62.5 mW 0402",
-    "ERJ-P06F1501V": "Resistor 1.5 kohm 1 % 0.5 W 0805, anti-surge thick film",
+    "CRCW08051K50FKEAHP": "Resistor 1.5 kohm 1 % 0.5 W 0805, pulse-proof thick film",
     "0402WGF1002TCE": "Resistor 10 kohm 1 % 62.5 mW 0402",
     "0402WGF5101TCE": "Resistor 5.1 kohm 1 % 62.5 mW 0402",
-    "CL10A106KP8NNNC": "Capacitor 10 uF 10 V X5R 0603",
-    "CL10A226MQ8NRNC": "Capacitor 22 uF 6.3 V X5R 0603",
-    "CL05B104KO5NNNC": "Capacitor 100 nF 16 V X7R 0402",
+    "TCC0603X5R106K250CT": "Capacitor 10 uF 25 V X5R 0603",
+    "CL10A226MQ8NRNE": "Capacitor 22 uF 6.3 V X5R 0603",
+    "GRM155R71C104KA88D": "Capacitor 100 nF 16 V X7R 0402",
 }
 
 
@@ -2455,7 +2460,7 @@ def assembled(part):
 # delivery times). The LCSC number goes in "Vendor Part #", as PCBWay put it there.
 BOM_HEADER = ["Item #", "*Designator", "*Qty", "Manufacturer", "*Mfg Part #", "Description / Value",
               "Vendor Part #", "*Package/Footprint", "Mounting Type", "Customer Reply"]
-BOM_WIDTHS = [7, 18, 6, 18, 20, 56, 13, 46, 14, 52]
+BOM_WIDTHS = [7, 18, 6, 18, 24, 56, 13, 46, 14, 74]
 # Parts PCBWay must not swap: the module, the ESD array, the optocouplers and both connectors
 # (J2's land follows HRO's drawing, J1's DORABO's).
 NO_SUBSTITUTE = ("ESP32-C6-MINI-1-N4", "USBLC6-2P6", "TLP293(GB-TPL,E", "DB125-2.54-4P-GN-S", "TYPE-C-31-M-12")
@@ -2465,12 +2470,14 @@ def bom_note(part):
     # Sourcing note for the "Customer Reply" column.
     if part.mpn in NO_SUBSTITUTE:
         return "No substitute"
-    if part.mpn == "ERJ-P06F1501V":
-        return "Alt. KOA SG73P2ATTD1501F; any 1.5k 0805, min. 0.5 W"
+    if part.ref in ("R2", "R3"):
+        return "Any 1.5k 0805, min. 0.5 W, e.g. Panasonic ERJ-P06F1501V, KOA SG73P2ATTD1501F"
+    if part.ref == "U2":
+        return "Alt. Diodes AP7366-33W5-7 (same pinout)"
     if part.ref.startswith("R"):
         return "Equivalent OK: same value, size and rating"
     if part.ref.startswith("C"):
-        return "Equivalent OK: same value, size, voltage and dielectric"
+        return "Equivalent OK: same value, size and dielectric, same or higher voltage"
     return ""
 
 
@@ -2685,6 +2692,114 @@ def render():
     make("B")
 
 
+# Package bodies seen from above (local frame, mm), for render_parts().
+BODIES = {
+    "ESP32-C6-MINI-1": (-6.6, -8.3, 6.6, 8.3),
+    "USB_C_HRO_TYPE-C-31-M-12": (-4.47, USB_FRONT_Y - 7.35, 4.47, USB_FRONT_Y),
+    "TerminalBlock_DORABO_DB125-2.54_1x04_P2.54mm": (-TB_END, -TB_FRONT, 3 * TB_PITCH + TB_END, TB_BACK),
+    "Toshiba_SO4_TLP293": (-2.2, -1.3, 2.2, 1.3),
+    "SOT-23-5": (-0.8, -1.45, 0.8, 1.45),
+    "SOT-666": (-0.6, -0.8, 0.6, 0.8),
+    "R_0402": (-0.5, -0.25, 0.5, 0.25),
+    "C_0402": (-0.5, -0.25, 0.5, 0.25),
+    "C_0603": (-0.8, -0.4, 0.8, 0.4),
+    "R_0805": (-1.0, -0.625, 1.0, 0.625),
+}
+
+
+def render_parts(path: Path):
+    # The top side with every part's name, which the board itself does not carry (no room beside
+    # the 0402 parts), for the inspection and the first measurements: supply pads in colour,
+    # the printed pin-1 dots, J1's pin names. Names of the small parts stand beside them, at the
+    # first spot that is free and at least twice as far from every other part.
+    s, mx, my = 32.0, 30.0, 26.0          # pixels per mm, margins
+    size = 0.56                           # cap label height, mm
+    fills = {"3V3": "#d11f2f", "VBUS": "#f0a30a", "GND_MCU": "#4d5963"}
+    names = {"U1": "ESP32-C6 module", "J2": "USB-C", "J1": "screw terminal"}
+    parts = [q for q in PARTS if assembled(q)]
+    out = []
+
+    def rect(box, fill, stroke="none", width=1.0, radius=0.0):
+        x0, y0, x1, y1 = box
+        out.append(f'<rect x="{mx + x0 * s:.1f}" y="{my + y0 * s:.1f}" width="{(x1 - x0) * s:.1f}" '
+                   f'height="{(y1 - y0) * s:.1f}" rx="{radius * s:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="{width}"/>')
+
+    def text(x, y, label, px, color="#15191d", weight=600, anchor="middle"):
+        out.append(f'<text x="{mx + x * s:.1f}" y="{my + y * s + 0.36 * px:.1f}" font-size="{px:g}" '
+                   f'font-weight="{weight}" fill="{color}" text-anchor="{anchor}">{label}</text>')
+
+    def gap(a, b):
+        return math.hypot(max(b[0] - a[2], a[0] - b[2], 0.0), max(b[1] - a[3], a[1] - b[3], 0.0))
+
+    def body(q):
+        x0, y0, x1, y1 = BODIES[q.footprint]
+        (ax, ay), (bx, by) = rot_xy(x0, y0, q.rot), rot_xy(x1, y1, q.rot)
+        return (q.x + min(ax, bx), q.y + min(ay, by), q.x + max(ax, bx), q.y + max(ay, by))
+
+    pads = {q.ref: [(p.x - p.hw, p.y - p.hh, p.x + p.hw, p.y + p.hh) for p in pads_of(q.ref)] for q in parts}
+    taken = [(d[1] - DOT_R, d[2] - DOT_R, d[1] + DOT_R, d[2] + DOT_R) for d in PIN1_DOTS]
+    rect((BOARD_X0, BOARD_Y0, BOARD_W, BOARD_H), "#dcebdf", "#2f6b46", 2, 0.1)
+    for q in parts:
+        for p, box in zip(pads_of(q.ref), pads[q.ref]):
+            if p.net or p.drill == 0.0:
+                rect(box, fills.get(p.net, "#aab2ba"), radius=p.radius)
+    for q in parts:
+        rect(body(q), "#fbfbf9" if q.ref != "J1" else "#cfe9d3", "#15191d", 1.4, 0.08)
+    rect(ANT, "#f3ead0", "#15191d", 1.4, 0.08)
+    text((ANT[0] + ANT[2]) / 2, (ANT[1] + ANT[3]) / 2, "antenna", 17, "#5b4a12", 400)
+    for q in parts:
+        b = body(q)
+        cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+        w, h = 0.70 * size * len(q.ref) + 0.10, size
+        if q.ref in names:
+            cy = {"U1": (ANT[3] + b[3]) / 2, "J1": q.y + 1.75}.get(q.ref, cy)
+            text(cx, cy - 0.45, q.ref, 30, weight=700)
+            text(cx, cy + 0.50, names[q.ref], 17, "#3c454d", 400)
+            continue
+        if b[2] - b[0] >= w + 0.4 and b[3] - b[1] >= h + 0.4:
+            text(cx, cy, q.ref, 19 if b[2] - b[0] > 2.5 else 17)
+            continue
+        own = pads[q.ref] + [b]
+        x0, y0 = min(r[0] for r in own), min(r[1] for r in own)
+        x1, y1 = max(r[2] for r in own), max(r[3] for r in own)
+        others = [r for o in parts if o.ref != q.ref for r in pads[o.ref] + [body(o)]]
+        spots = [(x0 - 0.18 - w / 2, cy), (x1 + 0.18 + w / 2, cy), (cx, y1 + 0.16 + h / 2), (cx, y0 - 0.16 - h / 2)]
+        for x, y in spots:
+            box = (x - w / 2, y - h / 2, x + w / 2, y + h / 2)
+            inside = box[0] >= BOARD_X0 + 0.1 and box[2] <= BOARD_W - 0.1 and box[1] >= BOARD_Y0 + 0.1 and box[3] <= BOARD_H - 0.1
+            if inside and all(gap(box, r) >= 0.36 for r in others) and all(gap(box, r) >= 0.10 for r in taken):
+                break
+        else:
+            print(f"parts.svg: no free spot for the name of {q.ref}")
+            x, y = spots[0]
+        taken.append((x - w / 2, y - h / 2, x + w / 2, y + h / 2))
+        text(x, y, q.ref, 17)
+    j1 = next(q for q in PARTS if q.ref == "J1")
+    for name, pin, _row in J1_LABELS:
+        x = pads_of("J1", pin)[0].x
+        out.append(f'<circle cx="{mx + x * s:.1f}" cy="{my + j1.y * s:.1f}" r="{0.62 * s:.1f}" fill="#fbfbf9" stroke="#15191d" stroke-width="1.4"/>')
+        text(x, j1.y - 1.35, name, 14, "#15191d")
+    for _ref, x, y in PIN1_DOTS:
+        out.append(f'<circle cx="{mx + x * s:.1f}" cy="{my + y * s:.1f}" r="{DOT_R * s:.1f}" fill="#ffffff" stroke="#15191d" stroke-width="2"/>')
+    width = 2 * mx + BOARD_W * s
+    ly = BOARD_H + 2.0
+    lx = BOARD_X0
+    for color, label in (("#f0a30a", "5 V"), ("#d11f2f", "3.3 V"), ("#4d5963", "USB ground"), ("#aab2ba", "other"), (None, "pin 1 (dot printed on the board)")):
+        if color:
+            rect((lx, ly - 0.25, lx + 0.5, ly + 0.25), color)
+        else:
+            out.append(f'<circle cx="{mx + (lx + 0.25) * s:.1f}" cy="{my + ly * s:.1f}" r="{DOT_R * s:.1f}" fill="#ffffff" stroke="#15191d" stroke-width="2"/>')
+        text(lx + 0.75, ly, label, 17, "#15191d", 400, "start")
+        lx += 1.6 + 0.30 * len(label)
+    height = my + (ly + 0.9) * s
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:.0f} {height:.0f}" width="{width:.0f}" height="{height:.0f}" '
+           f'font-family="Arial, Helvetica, \'Liberation Sans\', sans-serif" role="img">\n'
+           f"<title>{NAME} v{VERSION}, top side with the part names</title>\n"
+           f'<rect width="100%" height="100%" fill="#ffffff"/>\n' + "\n".join(out) + "\n</svg>\n")
+    path.parent.mkdir(exist_ok=True)
+    path.write_bytes(svg.encode("utf-8"))  # LF on every platform
+
+
 def kicad_cli():
     for cand in KICAD:
         if cand.exists():
@@ -2804,6 +2919,7 @@ def main():
     write_bom(ROOT / "bom.csv")
     write_cpl(ROOT / "cpl.csv")
     render()
+    render_parts(ROOT / "plots" / "parts.svg")
     if errors:
         print("fab export skipped until the python check is clean")
         return

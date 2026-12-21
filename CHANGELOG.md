@@ -1,6 +1,6 @@
 # Changelog
 
-## [2.0] - 2026-11-25
+## [2.0] - 2026-11-25, parts list updated 2026-12-21
 
 <!-- TODO after testing: add a line about the test result. -->
 
@@ -8,6 +8,26 @@ Released before the first board was built and tested. Same circuit, terminal ord
 GPIOs as v1.15, in a new layout for mounting inside the Ritto 7630, with smaller parts:
 Toshiba TLP293 optocouplers, the 1.5 kΩ input resistors in 0805, and the other resistors
 and the 100 nF capacitors in 0402. The back silkscreen reads "BellBridge v2.0".
+
+### Parts list updated on 2026-12-21
+
+The first v2.0 files (2026-11-25) named four part numbers that LCSC no longer has, or hardly
+has (100 pieces of the 100 nF capacitor). The board is the same: Gerbers, drill files and
+CPL differ only in their dates. To tell the two sets of files apart, look at R2/R3 in the
+BOM: Panasonic in the first, Vishay in these.
+
+| Ref | First v2.0 files | Now |
+| --- | --- | --- |
+| R2, R3 | Panasonic ERJ-P06F1501V | Vishay CRCW08051K50FKEAHP, 1.5 kΩ 1 % 0.5 W, pulse-proof |
+| C1, C3, C6 | Samsung CL10A106KP8NNNC, 10 V | CCTC TCC0603X5R106K250CT, 10 µF ±10 % X5R, 25 V |
+| C2 | Samsung CL10A226MQ8NRNC | Samsung CL10A226MQ8NRNE, the same capacitor on another reel type |
+| C4, C5, C7 | Samsung CL05B104KO5NNNC | Murata GRM155R71C104KA88D, 100 nF ±10 % X7R, 16 V |
+
+- The BOM's substitution notes allow more: any 1.5 kΩ 0805 with at least 0.5 W for R2/R3 (the
+  Panasonic part still fits), capacitors with a higher voltage, and Diodes' AP7366-33W5-7 for
+  U2, of which LCSC had 20 left.
+- New picture with the part names, `hardware/plots/parts.svg`, written by `generate.py` and
+  used in the ordering and test guides.
 
 ### Changed from v1.15
 
@@ -43,17 +63,16 @@ and the 100 nF capacitors in 0402. The back silkscreen reads "BellBridge v2.0".
   0.85 mm (1.7). EN reaches R8 and C6 over 2.4 and 3.6 mm on the front (11.6 and 10.1 mm,
   on the back).
 - Resistors and the 100 nF capacitors in 0402 instead of 0603: R1, R4–R8, R10, R12
-  (UNI-ROYAL 0402WGF, 62.5 mW; R1 dissipates about 22 mW) and C4, C5, C7 (Samsung
-  CL05B104KO5NNNC, 16 V X7R). The 10 µF and 22 µF capacitors (C1, C2, C3, C6) stay 0603:
+  (UNI-ROYAL 0402WGF, 62.5 mW; R1 dissipates about 22 mW) and C4, C5, C7 (Murata
+  GRM155R71C104KA88D, 16 V X7R). The 10 µF and 22 µF capacitors (C1, C2, C3, C6) stay 0603:
   in 0402 an X5R part keeps much less of its capacitance at 3.3–5 V, and on VBUS (C1) the
   usual 0402 10 µF part, rated 6.3 V, would leave little margin. The BOM keeps its 13
   lines.
-- The 1.5 kΩ input resistors R2 and R3 in 0805 instead of 1210: Panasonic ERJ-P06F1501V
-  (LCSC C543553), an anti-surge thick-film part rated 0.5 W at 70 °C like the YAGEO
+- The 1.5 kΩ input resistors R2 and R3 in 0805 instead of 1210: Vishay CRCW08051K50FKEAHP
+  (LCSC C2078268), a pulse-proof thick-film part rated 0.5 W at 70 °C like the YAGEO
   RC1210FR-071K5L before, so a CHIME or FLOOR wire on +24 V (0.35 W) stays within its
-  rating up to about 95 °C ambient. KOA's SG73P2ATTD1501F (0.75 W) may replace it; a
-  standard 0805 part (0.125 W) may not. LCSC had neither the Panasonic nor the YAGEO part
-  in stock on 2026-11-25.
+  rating up to about 95 °C ambient. Panasonic's ERJ-P06F1501V (0.5 W) or KOA's
+  SG73P2ATTD1501F (0.75 W) may replace it; a standard 0805 part (0.125 W) may not.
 - Optocouplers Toshiba TLP293, CTR rank GB (SO4, 1.27 mm pitch; LCSC C77656), instead of
   the Lite-On LTV-357T-C: same pinout and 3,750 V<sub>rms</sub>, collector voltage 80 V
   instead of 35 V, −55 to 125 °C, 5.1 mm instead of 4.3 mm of bare board between input and
@@ -73,7 +92,8 @@ and the 100 nF capacitors in 0402. The back silkscreen reads "BellBridge v2.0".
 
 ### Firmware
 
-- Unchanged. It runs on v1.0, v1.1, v1.12 to v1.15 and v2.0.
+- Unchanged. It runs on v1.0, v1.1, v1.12 to v1.15 and v2.0, and compiles with ESPHome
+  2026.12.2.
 
 ## [1.15] - 2026-11-23
 

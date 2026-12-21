@@ -53,12 +53,13 @@ and FLOOR at about 5 V (the scope traces top out around 4.8 V). That gives about
 LED current, or 2.5 mA at a full 5 V. The 10 kΩ pull-ups (R4, R5) need 0.33 mA, far less
 than the transistor sinks at that LED current: the TLP293's rank GB guarantees a CTR of
 100–600 % at 0.5 mA as well as at 5 mA (Toshiba datasheet, table 8.1). The 1.5 kΩ resistors
-(R2, R3) are Panasonic ERJ-P06F1501V, anti-surge thick-film parts in 0805 rated 0.5 W at
+(R2, R3) are Vishay CRCW08051K50FKEAHP, pulse-proof thick-film parts in 0805 rated 0.5 W at
 70 °C (derated linearly to zero at 155 °C; 27 V continuous at 1.5 kΩ), because Ritto
 terminal 3 (+24 V) sits between KLINGEL and ETAGE. If a wire lands there by mistake, 15 mA
 flows and each resistor takes 22.8 V and dissipates about 0.35 W, which the derating curve
 allows up to about 95 °C ambient. A standard 0805 resistor (0.125 W) would not survive
-that; KOA's SG73P2ATTD1501F (0805, rated 0.75 W at 70 °C) may replace the Panasonic part.
+that; Panasonic's ERJ-P06F1501V (0.5 W) or KOA's SG73P2ATTD1501F (0.75 W), both 0805, may
+replace the Vishay part.
 This covers a CHIME or FLOOR wire on +24 V, not the GND wire: with J1's GND on +24 V, the
 LEDs of OK2 and OK3 would be driven backward (rated 5 V) and OK1's output from emitter to
 collector (rated 7 V).
@@ -229,7 +230,9 @@ firmware over USB, with TP1/TP2 forcing download mode.
 
 All parts are on the top side. The BOM (`bom.csv`, the same table as `bom.xlsx`) uses the
 columns of PCBWay's BOM quotation and has one line per part number. TP1 and
-TP2 are bare copper pads on the back, not parts; they are left out of the BOM and CPL.
+TP2 are bare copper pads on the back, not parts; they are left out of the BOM and CPL. The
+board has no room for part names; [`plots/parts.svg`](plots/parts.svg) shows where each part
+sits.
 
 | Ref | Part | Manufacturer | MPN | LCSC |
 | --- | --- | --- | --- | --- |
@@ -240,18 +243,20 @@ TP2 are bare copper pads on the back, not parts; they are left out of the BOM an
 | J2 | USB-C receptacle | HRO | TYPE-C-31-M-12 | C165948 |
 | OK1–OK3 | Optocoupler, SO4, CTR rank GB (100–600 %), 80 V | Toshiba | TLP293(GB-TPL,E | C77656 |
 | R1 | 150 Ω 1 % 62.5 mW 0402 | UNI-ROYAL | 0402WGF1500TCE | C25082 |
-| R2, R3 | 1.5 kΩ 1 % 0.5 W 0805, anti-surge | Panasonic | ERJ-P06F1501V | C543553 |
+| R2, R3 | 1.5 kΩ 1 % 0.5 W 0805, pulse-proof | Vishay | CRCW08051K50FKEAHP | C2078268 |
 | R4, R5, R6, R8, R12 | 10 kΩ 1 % 62.5 mW 0402 | UNI-ROYAL | 0402WGF1002TCE | C25744 |
 | R7, R10 | 5.1 kΩ 1 % 62.5 mW 0402 | UNI-ROYAL | 0402WGF5101TCE | C25905 |
-| C1, C3, C6 | 10 µF 10 V X5R 0603 | Samsung | CL10A106KP8NNNC | C19702 |
-| C2 | 22 µF 6.3 V X5R 0603 | Samsung | CL10A226MQ8NRNC | C59461 |
-| C4, C5, C7 | 100 nF 16 V X7R 0402 | Samsung | CL05B104KO5NNNC | C1525 |
+| C1, C3, C6 | 10 µF 25 V X5R 0603 | CCTC | TCC0603X5R106K250CT | C7393892 |
+| C2 | 22 µF 6.3 V X5R 0603 | Samsung | CL10A226MQ8NRNE | C159801 |
+| C4, C5, C7 | 100 nF 16 V X7R 0402 | Murata | GRM155R71C104KA88D | C71629 |
 
 Every part has its LCSC number in the BOM's "Vendor Part #" column, and its "Customer Reply"
-column tells PCBWay per line what may be substituted: resistors and capacitors by parts of
-the same value, size, rating and dielectric; R2/R3 must stay 0805 and at least 0.5 W (KOA
-SG73P2ATTD1501F fits). Do not substitute U1, U3, OK1–OK3, J1 or J2 (J2's land follows HRO's
-drawing).
+column tells PCBWay per line what may be substituted: resistors by parts of the same value,
+size and rating, capacitors by parts of the same value, size and dielectric with the same or
+a higher voltage. R2/R3 must stay 0805 and at least 0.5 W (Panasonic ERJ-P06F1501V and KOA
+SG73P2ATTD1501F fit), and Diodes' AP7366-33W5-7 may replace U2 (same pinout, 600 mA, stable
+with ceramic capacitors). Do not substitute U1, U3, OK1–OK3, J1 or J2 (J2's land follows
+HRO's drawing).
 
 J1's footprint, overhang, CPL centre and silkscreen follow the DORABO drawing
 DB125-2.54-XXP-C-S (2022-04-06): pitch 2.54 mm, 0.50 × 0.85 mm pins in 1.20 mm holes
@@ -271,13 +276,14 @@ most 0.1 N·m. Rated 150 V / 7 A (UL), −40 to +105 °C.
 | `cpl.csv` | placement: origin at the board's lower-left corner, mm, Y up, KiCad rotation; J1 at its body centre |
 | `pcbway/` | Gerbers, drill files, job file, BOM, CPL, `PCBWAY-REMARKS.txt` and the order zip `bellbridge-v2.0-pcbway.zip` |
 | `drc-report.json` | KiCad DRC report of the last run |
-| `plots/` | quick previews from `generate.py` (net colours, both sides) |
+| `plots/` | written by `generate.py`: `parts.svg`, the top side with every part's name, and quick previews (net colours, both sides) |
 
 ## Regenerating
 
 Requirements: Python 3.9 or later (tested with 3.11 and 3.13); Pillow (optional, only for
-`plots/`); KiCad 10 for the Gerbers and the DRC (tested with 10.0.6 and 10.0.8). On Windows
-`generate.py` finds a default KiCad 10 install; elsewhere `kicad-cli` must be on `PATH`.
+the previews in `plots/`); KiCad 10 for the Gerbers and the DRC (tested with 10.0.6 and
+10.0.8). On Windows `generate.py` finds a default KiCad 10 install; elsewhere `kicad-cli`
+must be on `PATH`.
 
 ```bash
 cd hardware
@@ -322,29 +328,30 @@ v2.0 has the circuit and nets of v1.15 in a new layout, with Toshiba TLP293 opto
   1 right-angle bend (no 45° cut fits there) instead of 38, and no stair steps or hairpins
   (10 and 1); no leftover copper.
 - 0402 parts: KiCad's library lands, checked against the KiCad 10 footprints; each CPL
-  position sits on its part's pads with the rotation matching pin 1; LCSC lists all four
-  part numbers (UNI-ROYAL 0402WGF1002TCE, 0402WGF5101TCE, 0402WGF1500TCE, Samsung
-  CL05B104KO5NNNC) in stock. R1 dissipates about 22 mW of its 62.5 mW.
-- R2/R3: KiCad's R_0805_2012Metric land; Panasonic ERJ-P06F1501V, 1 %, 0.5 W at 70 °C
-  (derated to zero at 155 °C), 400 V limiting voltage, AEC-Q200; each CPL position sits on
-  its part's pads with the rotation matching pin 1. LCSC lists it as C543553 but had none
-  in stock on 2026-11-25 (nor the YAGEO 1210 part used before); PCBWay buys through its own
-  channels, and KOA's SG73P2ATTD1501F (0805, rated 0.75 W at 70 °C) is allowed instead.
-  LCSC had no Samsung CL10A106KP8NNNC (C1, C3, C6) in stock that day either; the BOM
-  allows any 10 µF 10 V X5R 0603 in its place.
+  position sits on its part's pads with the rotation matching pin 1. R1 dissipates about
+  22 mW of its 62.5 mW.
+- R2/R3: KiCad's R_0805_2012Metric land; Vishay CRCW08051K50FKEAHP, 1 %, 0.5 W at 70 °C
+  (derated to zero at 155 °C), 150 V limiting voltage, AEC-Q200; each CPL position sits on
+  its part's pads with the rotation matching pin 1.
+- Parts list of 2026-12-21: R2/R3 and the capacitors are other part numbers than in the
+  first v2.0 files, because LCSC had run out of three of those and had 100 left of the
+  fourth. Checked against the new parts' datasheets: same values and sizes, the same or
+  higher ratings. The largest body, CCTC's 10 µF at up to 1.9 × 1.1 × 1.1 mm, stays inside
+  the 0603 courtyard. The regenerated Gerbers, drill files and CPL are the same as before
+  (only the dates in the file headers differ).
 - Datasheet review before release, against the manufacturers' PDFs: the module's 53 pins,
   land, boot straps (GPIO8 pulled up, GPIO9 to TP1, GPIO15 ignored with unburnt eFuses) and
   peripheral circuit (Espressif MINI-1 datasheet v1.5, chip datasheet v1.6, hardware design
   guidelines: antenna placement, 10 µF and ESD at the power entry); AP2112K pinout and
   ratings (Diodes); USBLC6-2P6 pinout and SOT-666 land (ST); TLP293 pins, land and ratings
   (Toshiba Rev. 6.0); USB-C land against HRO's drawing (2020-12-08) and J1 against
-  DORABO's (2022-04-06); ERJ-P06 and SG73P ratings (Panasonic, KOA); the part-number codes
-  of the Samsung capacitors and UNI-ROYAL resistors; every LCSC number against its part.
-  The firmware passes ESPHome 2026.11.0's configuration check.
+  DORABO's (2022-04-06); CRCW-HP, ERJ-P06 and SG73P ratings (Vishay, Panasonic, KOA); the
+  part-number codes of the capacitors (CCTC, Samsung, Murata) and UNI-ROYAL resistors; every
+  LCSC number against its part. The firmware passes ESPHome 2026.12.2's configuration check
+  and compiles.
 - TLP293: land and pins (1 anode, 2 cathode, 3 emitter, 4 collector) from Toshiba's
-  datasheet (Rev. 6.0, 2019-11-29), checked in the board and against the CPL rotations; LCSC
-  lists TLP293(GB-TPL,E with about 48,000 in stock. The schematic's symbol keeps KiCad's
-  LTV-357T drawing (same pins), renamed to TLP293.
+  datasheet (Rev. 6.0, 2019-11-29), checked in the board and against the CPL rotations. The
+  schematic's symbol keeps KiCad's LTV-357T drawing (same pins), renamed to TLP293.
 - Placement: J1's body clears a mated USB-C plug (overmold up to 12.35 mm wide) by
   0.5 mm; the antenna section is free of copper on both layers.
 

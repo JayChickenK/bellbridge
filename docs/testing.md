@@ -15,6 +15,11 @@ you go, then copy the summary into the [main README](../README.md#test-results).
 
 ## 1. Inspection (unpowered)
 
+The board has no room for part names, so use this picture to find the parts. The supply pads
+are in colour, which also helps with the measurements in section 2.
+
+![BellBridge v2.0, top side with the part names](../hardware/plots/parts.svg)
+
 | # | Check | Expected | Result |
 | --- | --- | --- | --- |
 | 1.1 | U1 (module) | antenna sticking out past the top edge, undamaged; silkscreen pin-1 dot beside the module's upper-left corner (the small dot on the module's shield sits at its lower left, as in Espressif's drawing) | |
