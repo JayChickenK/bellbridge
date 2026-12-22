@@ -1,12 +1,13 @@
-# BellBridge hardware (v2.0)
+# BellBridge hardware (v2.1)
 
 [`generate.py`](generate.py) places and routes every part, checks the result, and writes the
-KiCad board and the PCBWay order files. For v2.0 the tracks of every net but VBUS were routed
-by `generate.py` and then smoothed in the style of the tracks redrawn by hand for v1.15
-(45° corners, no stair steps); [`hand_routes.json`](hand_routes.json) holds them, and
-`generate.py` lays them down instead of its own routes for those nets. To change the board,
-change the script or `hand_routes.json` and run it again (see [Regenerating](#regenerating));
-edits made only in KiCad are overwritten by the next run.
+KiCad board and the PCBWay order files. The layout is that of v2.0, for which the tracks of
+every net but VBUS were routed by `generate.py` and then smoothed in the style of the tracks
+redrawn by hand for v1.15 (45° corners, no stair steps);
+[`hand_routes.json`](hand_routes.json) holds them, and `generate.py` lays them down instead
+of its own routes for those nets. To change the board, change the script or
+`hand_routes.json` and run it again (see [Regenerating](#regenerating)); edits made only in
+KiCad are overwritten by the next run.
 
 ## Overview
 
@@ -42,7 +43,7 @@ USB-C ─ USBLC6-2P6 ─ ESP32-C6-MINI-1        D+/D− run through U3 to the mo
                                     OK1 (LED)    OK2 (photo)  OK3 (photo)
  GND_MCU   ════════════════ isolation barrier, 1.6 mm ═════════════════
  GND_BUS                            OK1 (photo)  OK2 (LED)    OK3 (LED)
-                                     │            │ 1.5 kΩ     │ 1.5 kΩ
+                                     │            │ 10 kΩ      │ 10 kΩ
                                     DOOR         CHIME        FLOOR       GND
                                     └──────── J1, to the Ritto 7630 ────────┘
 ```
@@ -56,28 +57,39 @@ USB-C ─ USBLC6-2P6 ─ ESP32-C6-MINI-1        D+/D− run through U3 to the mo
 | FLOOR | apartment bell (Ritto terminal 4, ETAGE) | input | GPIO20 |
 | GND | bus ground (Ritto terminal 1 or 6) | — | — |
 
-**Inputs (OK2, OK3).** The LED sits on the bus side behind 1.5 kΩ. ritto-esp measured CHIME
-and FLOOR at about 5 V (the scope traces top out around 4.8 V). That gives about 2.4 mA of
-LED current, or 2.5 mA at a full 5 V. The 10 kΩ pull-ups (R4, R5) need 0.33 mA, far less
-than the transistor sinks at that LED current: the TLP293's rank GB guarantees a CTR of
-100–600 % at 0.5 mA as well as at 5 mA (Toshiba datasheet, table 8.1). The 1.5 kΩ resistors
-(R2, R3) are Vishay CRCW08051K50FKEAHP, pulse-proof thick-film parts in 0805 rated 0.5 W at
-70 °C (derated linearly to zero at 155 °C; 27 V continuous at 1.5 kΩ), because Ritto
-terminal 3 (+24 V) sits between KLINGEL and ETAGE. If a wire lands there by mistake, 15 mA
-flows and each resistor takes 22.8 V and dissipates about 0.35 W, which the derating curve
-allows up to about 95 °C ambient. A standard 0805 resistor (0.125 W) would not survive
-that; Panasonic's ERJ-P06F1501V (0.5 W) or KOA's SG73P2ATTD1501F (0.75 W), both 0805, may
-replace the Vishay part.
-This covers a CHIME or FLOOR wire on +24 V, not the GND wire: with J1's GND on +24 V, the
-LEDs of OK2 and OK3 would be driven backward (rated 5 V) and OK1's output from emitter to
-collector (rated 7 V).
+**Inputs (OK2, OK3).** The LED sits on the bus side behind 10 kΩ (R2, R3). BellBridge must
+load the handset's lines as little as possible, because one of them is weak. The circuit of
+the handset board HW:16, traced by [eibach/ritto-twinbus](https://github.com/eibach/ritto-twinbus),
+shows:
+
+- CHIME (KLINGEL) comes from a pin of the handset's processor through 100 Ω. A ring puts
+  about 5 V on it, and OK2's LED gets about 0.37 mA.
+- FLOOR (ETAGE) is an input of that processor, a PIC16F628A. Only 10 kΩ and the chip's own
+  weak pull-up hold it at about 5 V, and the chip is sure to read "not pressed" only from
+  2.0 V up. With BellBridge connected the line idles at 3.0–3.5 V, and OK3's LED gets
+  0.19–0.24 mA. The 1.5 kΩ of earlier versions would have pulled it down to 1.6–1.9 V.
+
+The pull-ups R4 and R5 are 100 kΩ, so the phototransistors only have to sink 25 µA for a
+clean low. The TLP293's rank GB guarantees a CTR of 100 % at 0.5 mA; by Toshiba's curve
+(figure 11.12) about 80 % of that is left at 0.2 mA, so OK3 can sink at least 0.15 mA, six
+times what is needed (at 25 °C). The firmware leaves the ESP32's internal pull-ups off, as
+they would need three times the current. These figures are calculated, not measured;
+[testing.md](../docs/testing.md) checks the voltage on the real handset.
+
+If a CHIME or FLOOR wire lands on Ritto terminal 3 (+24 V) by mistake, it sits on the
+rectified bus voltage: about 30 V on the installation that ritto-twinbus measured. Then about
+2.8 mA flows, and the resistor takes 80 mW of its 125 mW, which is allowed up to about 95 °C
+ambient. This does not cover the GND wire: with J1's GND on terminal 3, the LEDs of OK2 and
+OK3 would be driven backward (rated 5 V) and OK1's output from emitter to collector (rated
+7 V).
 
 **Output (OK1).** GPIO19 drives the LED through 150 Ω (about 12 mA). The collector is on
 DOOR and the emitter on `GND_BUS`, so the transistor pulls the opener line to bus ground.
 The TLP293 is rated V<sub>CEO</sub> 80 V and 50 mA collector current. Rank GB guarantees 100
 % CTR at I<sub>F</sub> = 5 mA, and Toshiba's CTR curve stays flat up to about 20 mA, so the
 output sinks about 12 mA or more, typically about 24 mA (the LTV-357T-C of earlier versions:
-rank C, 200 % at 5 mA, about 19 mA at 220 Ω). R6 (10 kΩ to ground) holds GPIO19 low from
+rank C, 200 % at 5 mA, about 19 mA at 220 Ω). The handset needs far less: DOOR is the input
+of its door button, held up by at most 0.4 mA. R6 (10 kΩ to ground) holds GPIO19 low from
 reset until the firmware drives it, so the door does not buzz while the module boots. Only
 while the chip itself is held in reset is the pin's weak internal pull-up on (ESP32-C6 IO
 MUX table, GPIO19 = SDIO_CLK); against 10 kΩ it lifts the pin to only about 0.6 V, below the
@@ -88,7 +100,7 @@ draws another 0.33 mA.
 (R12); GPIO9 relies on the module's internal pull-up, as in the MINI-1 datasheet's
 peripheral schematic (figure 7: GPIO9 only goes to a jumper to ground). Espressif's chip
 design guide recommends an external pull-up on GPIO9; one would not fit beside the module's
-GPIO9 pin in the v1.1 layout, and v2.0 keeps the circuit. There are no buttons: `esptool`
+GPIO9 pin in the v1.1 layout, and later versions keep that. There are no buttons: `esptool`
 puts the module into download mode over the USB serial/JTAG port, and replugging USB resets
 it. If a broken firmware stops that from working, bridge the two bare pads on the back, TP1
 (BOOT, GPIO9) and TP2 (GND), with tweezers while you plug in USB; the module then starts in
@@ -158,16 +170,16 @@ firmware over USB, with TP1/TP2 forcing download mode.
   optocouplers, 23.2 mm from the left edge, to 10.85 mm above the bottom edge (just below
   the module), crosses above the input resistors R2 and R3 to 15.7 mm from the left edge,
   and runs down to the bottom edge between USB-C and the terminal. All copper of either
-  ground domain keeps 0.8 mm from this line on both layers, so the two domains are at
-  least 1.6 mm apart. Each optocoupler has 5.1 mm of bare board between its LED and
-  transistor pads; the closest pads of the two sides are 2.4 mm apart, a USB-C shell lug
-  and J1's GND pin at the bottom edge (v1.15: 4.3 mm, across the optocouplers). GPIO18
-  leaves the module through a via beside its pin and runs on the back to R4 and OK2, so no
-  track passes under the module's corner and the step can sit right below the module. The
-  TLP293 is rated 3,750 V<sub>rms</sub> input to output, with 5.0 mm creepage and
-  clearance. There is no milled slot. Both sides are low voltage (5 V USB, 24 V bus), so
-  this is functional isolation, not mains safety isolation. `generate.py` checks pads,
-  tracks, vias and the ground pour outlines on every run.
+  ground domain keeps 0.8 mm from this line on both layers, so the two domains are at least
+  1.6 mm apart. Each optocoupler has 5.1 mm of bare board between its LED and transistor
+  pads; the closest pads of the two sides are 2.4 mm apart, a USB-C shell lug and J1's GND
+  pin at the bottom edge (v1.15: 4.3 mm, across the optocouplers). GPIO18 leaves the module
+  through a via beside its pin and runs on the back to R4 and OK2, so no track passes under
+  the module's corner and the step can sit right below the module. The TLP293 is rated 3,750
+  V<sub>rms</sub> input to output, with 5.0 mm creepage and clearance. There is no milled
+  slot. Both sides are low voltage (5 V USB, a bus of up to about 30 V), so this is
+  functional isolation, not mains safety isolation. `generate.py` checks pads, tracks, vias
+  and the ground pour outlines on every run.
 - **Bus side:** drawn by `generate.py` rather than routed, so that no line crosses another.
   FLOOR and CHIME drop straight from R3 and R2 into J1 on the front. LED_FLOOR leaves OK3
   on the front, runs down a lane between the barrier and the optocouplers' bus pads and
@@ -201,7 +213,7 @@ firmware over USB, with TP1/TP2 forcing download mode.
 - **Chip parts:** KiCad's 0402 lands (R_0402_1005Metric, C_0402_1005Metric) for the
   resistors and the 100 nF capacitors, KiCad's 0603 land for the 10 µF and 22 µF capacitors,
   which keep more of their capacitance at 3.3–5 V in 0603 (X5R loses capacitance under DC
-  bias), and KiCad's 0805 land (R_0805_2012Metric) for the 0.5 W input resistors R2/R3.
+  bias), and KiCad's 0805 land (R_0805_2012Metric) for the input resistors R2/R3.
 - **Thermal spokes:** the ground pads of the chip parts (C1–C7, R6, R7, R10) join the
   pours through 0.4 mm spokes instead of solid copper, so both ends of each part heat
   alike during reflow and the parts do not stand up (tombstoning). The module's and the
@@ -251,8 +263,9 @@ sits.
 | J2 | USB-C receptacle | HRO | TYPE-C-31-M-12 | C165948 |
 | OK1–OK3 | Optocoupler, SO4, CTR rank GB (100–600 %), 80 V | Toshiba | TLP293(GB-TPL,E | C77656 |
 | R1 | 150 Ω 1 % 62.5 mW 0402 | UNI-ROYAL | 0402WGF1500TCE | C25082 |
-| R2, R3 | 1.5 kΩ 1 % 0.5 W 0805, pulse-proof | Vishay | CRCW08051K50FKEAHP | C2078268 |
-| R4, R5, R6, R8, R12 | 10 kΩ 1 % 62.5 mW 0402 | UNI-ROYAL | 0402WGF1002TCE | C25744 |
+| R2, R3 | 10 kΩ 1 % 125 mW 0805 | UNI-ROYAL | 0805W8F1002T5E | C17414 |
+| R4, R5 | 100 kΩ 1 % 62.5 mW 0402 | UNI-ROYAL | 0402WGF1003TCE | C25741 |
+| R6, R8, R12 | 10 kΩ 1 % 62.5 mW 0402 | UNI-ROYAL | 0402WGF1002TCE | C25744 |
 | R7, R10 | 5.1 kΩ 1 % 62.5 mW 0402 | UNI-ROYAL | 0402WGF5101TCE | C25905 |
 | C1, C3, C6 | 10 µF 25 V X5R 0603 | CCTC | TCC0603X5R106K250CT | C7393892 |
 | C2 | 22 µF 6.3 V X5R 0603 | Samsung | CL10A226MQ8NRNE | C159801 |
@@ -261,9 +274,8 @@ sits.
 Every part has its LCSC number in the BOM's "Vendor Part #" column, and its "Customer Reply"
 column tells PCBWay per line what may be substituted: resistors by parts of the same value,
 size and rating, capacitors by parts of the same value, size and dielectric with the same or
-a higher voltage. R2/R3 must stay 0805 and at least 0.5 W (Panasonic ERJ-P06F1501V and KOA
-SG73P2ATTD1501F fit), and Diodes' AP7366-33W5-7 may replace U2 (same pinout, 600 mA, stable
-with ceramic capacitors). Do not substitute U1, U3, OK1–OK3, J1 or J2 (J2's land follows
+a higher voltage. Diodes' AP7366-33W5-7 may replace U2 (same pinout, 600 mA, stable with
+ceramic capacitors). Do not substitute U1, U3, OK1–OK3, J1 or J2 (J2's land follows
 HRO's drawing).
 
 J1's footprint, overhang, CPL centre and silkscreen follow the DORABO drawing
@@ -282,7 +294,7 @@ most 0.1 N·m. Rated 150 V / 7 A (UL), −40 to +105 °C.
 | `bellbridge.kicad_sch` | schematic of the board with the same references, values, footprints and net names, so KiCad's ERC and its schematic-to-board check can run; `generate.py` does not write it, so update it by hand after a board change |
 | `bom.csv`, `bom.xlsx` | bill of materials in the columns of PCBWay's BOM quotation: Item #, *Designator, *Qty, Manufacturer, *Mfg Part #, Description / Value, Vendor Part # (LCSC), *Package/Footprint, Mounting Type, Customer Reply (what may be substituted); the same table as text and as a spreadsheet |
 | `cpl.csv` | placement: origin at the board's lower-left corner, mm, Y up, KiCad rotation; J1 at its body centre |
-| `pcbway/` | Gerbers, drill files, job file, BOM, CPL, `PCBWAY-REMARKS.txt` and the order zip `bellbridge-v2.0-pcbway.zip` |
+| `pcbway/` | Gerbers, drill files, job file, BOM, CPL, `PCBWAY-REMARKS.txt` and the order zip `bellbridge-v2.1-pcbway.zip` |
 | `drc-report.json` | KiCad DRC report of the last run |
 | `plots/` | written by `generate.py`: `parts.svg`, the top side with every part's name, and quick previews (net colours, both sides) |
 
@@ -310,13 +322,32 @@ only when the DRC reports **0 violations and 0 unconnected items**. The output e
 ```
 python-drc 0
 kicad-drc violations 0 unconnected 0 {}
-zip .../pcbway/bellbridge-v2.0-pcbway.zip
+zip .../pcbway/bellbridge-v2.1-pcbway.zip
 ```
 
 After a layout change, also run `python docs/images/draw.py` from the repository's top folder.
-It redraws the three pictures of the main README from the board.
+It redraws the pictures of the main README and the installation guide.
 
-## Design verification (v2.0)
+## Design verification (v2.1)
+
+v2.1 has the layout of v2.0. Only the values of R2–R5 and the version on the back silkscreen
+changed.
+
+- `generate.py` checks for v2.1: 0 errors. KiCad 10.0.8 DRC with all severities and refilled
+  pours: 0 violations, 0 unconnected items. KiCad's schematic-to-board check finds no
+  difference in nets or parts; it only names the 27 unconnected pins differently.
+- Compared with v2.0's order files, copper, solder mask, paste, front silkscreen, outline,
+  drill files and CPL are the same (only dates and the revision in the file headers differ).
+  On the back silkscreen the last digit of the version changed. So the v2.0 checks below
+  still hold, except that R2/R3 are now ordinary 10 kΩ resistors in the same land.
+- The bell inputs were recalculated with the handset circuit traced by
+  [eibach/ritto-twinbus](https://github.com/eibach/ritto-twinbus), the input levels of its processor
+  (Microchip PIC16F627A/628A/648A data sheet, DS40044G: low up to 0.8 V, high from 2.0 V, weak
+  pull-up 50–400 µA) and the TLP293's curves (Toshiba, Rev. 6.0); see [Signals](#signals).
+  quhfan.de's photo of the same board version shows which contact is which terminal. Nothing
+  of this has been measured with BellBridge connected yet.
+- Every LCSC number belongs to its part. The firmware passes ESPHome 2026.12.2's
+  configuration check and compiles.
 
 v2.0 has the circuit and nets of v1.15 in a new layout, with Toshiba TLP293 optocouplers
 (R1 150 Ω instead of 220 Ω), the 1.5 kΩ input resistors in 0805, the other resistors and the
@@ -458,9 +489,9 @@ floor, ground), same polarity, the same GPIOs (XIAO D8 = GPIO19, D9 = GPIO20, D1
 a resistor in front of the door-opener LED (150 Ω here, 220 Ω there), and an isolated bus
 side. Differences:
 
-- 1.5 kΩ input resistors instead of 680 Ω: 2.4 mA instead of about 5 mA, and the CHIME
+- 10 kΩ input resistors instead of 680 Ω, which load the handset's lines much less; the CHIME
   and FLOOR inputs survive their wire landing on +24 V (not the GND wire, see Signals).
-- External 10 kΩ pull-ups on GPIO18 and GPIO20; `pullup: true` in the firmware does no harm.
+- 100 kΩ pull-ups on the board for GPIO18 and GPIO20 instead of the chip's internal ones.
 - 10 kΩ from GPIO19 to ground, so the opener stays off during boot.
 - TLP293 (CTR rank GB, SO4) instead of a PC817.
 - ESP32-C6-MINI-1-N4 module instead of a XIAO ESP32-C6, plus USB ESD protection.

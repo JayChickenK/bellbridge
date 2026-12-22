@@ -5,7 +5,7 @@ rebuilds them (see [hardware/README.md](../hardware/README.md#regenerating)).
 
 | Upload | File |
 | --- | --- |
-| PCB (Gerber) | `bellbridge-v2.0-pcbway.zip` (Gerbers, PTH and NPTH drill files, job file, BOM, CPL, remarks) |
+| PCB (Gerber) | `bellbridge-v2.1-pcbway.zip` (Gerbers, PTH and NPTH drill files, job file, BOM, CPL, remarks) |
 | Assembly BOM | `bom.xlsx` in PCBWay's BOM layout: one line per part number with manufacturer, MPN, LCSC number as "Vendor Part #" and what may be substituted in "Customer Reply" (`bom.csv` is the same table) |
 | Assembly centroid | `cpl.csv` (designator, X, Y, layer, rotation) |
 | Remarks | the text of `PCBWAY-REMARKS.txt` |
@@ -57,7 +57,7 @@ fiducials on the panel rails. Confirm this when they ask about the panel.
 | --- | --- |
 | Service | Turnkey (PCBWay sources all parts) |
 | Side | top side only (TP1/TP2 on the back are bare pads, nothing to place) |
-| Number of unique parts | **13** |
+| Number of unique parts | **14** |
 | Number of SMD parts | **22** (all SMD parts except U1 and J2) |
 | Number of ICs with more than 16 pins and SMD irregular parts with more than 10 pins | **2**: U1 (ESP32-C6 module, 53 pads) and J2 (USB-C receptacle, 12 SMD pads plus 4 shell lugs) |
 | Number of through-hole parts | **1** (J1) |
@@ -74,14 +74,14 @@ rated for a single reflow pass with a 235–250 °C peak. All SMD parts are on t
 so it goes through one reflow; J1 is soldered afterwards.
 
 Alternatives: equivalent resistors (same value, size and rating) and capacitors (same value,
-size and dielectric, same or higher voltage) are fine. R2/R3 stay 0805 and at least 0.5 W,
-such as Panasonic ERJ-P06F1501V or KOA SG73P2ATTD1501F. For U2, Diodes' AP7366-33W5-7 has
-the same pinout. Do not accept substitutes for U1, U3, OK1–OK3, J1 or J2 (J2's land follows
+size and dielectric, same or higher voltage) are fine. The 10 kΩ resistors come in two sizes:
+R2 and R3 are 0805, R6, R8 and R12 0402. For U2, Diodes' AP7366-33W5-7 has the same pinout.
+Do not accept substitutes for U1, U3, OK1–OK3, J1 or J2 (J2's land follows
 HRO's drawing). The BOM's "Customer Reply" column says this for every line.
 
 ## Remarks for PCBWay
 
-Paste the contents of `hardware/pcbway/PCBWAY-REMARKS.txt`: 598 characters, and the field
+Paste the contents of `hardware/pcbway/PCBWAY-REMARKS.txt`: 595 characters, and the field
 takes at most 600 (`generate.py` refuses a longer text). It covers the locating holes, the
 through-hole joints, J1's orientation, the overhangs of J1, J2 and the module's antenna,
 U3's pins 3 and 6 (left without a track on purpose), the separated grounds, the bare test
@@ -112,18 +112,13 @@ part sits and where its pin-1 dot is:
 
 ## Part availability
 
-Every BOM line carries manufacturer, MPN and LCSC number ("Vendor Part #"). On 2026-12-21
-LCSC had all 13 lines in stock. Three are worth a look before you order:
+Every BOM line carries manufacturer, MPN and LCSC number ("Vendor Part #"). On 2026-12-22
+LCSC had all 14 lines in stock, but only 5 pieces of the regulator U2 (AP2112K-3.3TRG1,
+C51118). Diodes' AP7366-33W5-7 (C526385, 3,935 in stock) may replace it; the BOM says so. The
+module U1 had 3,932 pieces, every other line more than 28,000.
 
-| Ref | Part | Stock | If it runs out |
-| --- | --- | --- | --- |
-| U2 | AP2112K-3.3TRG1 (C51118) | 20 | Diodes AP7366-33W5-7 (C526385, 3,965 in stock) |
-| U1 | ESP32-C6-MINI-1-N4 (C5736265) | 881 | no substitute |
-| R2, R3 | Vishay CRCW08051K50FKEAHP (C2078268) | 2,500 | any 1.5 kΩ 0805 with at least 0.5 W, such as Panasonic ERJ-P06F1501V or KOA SG73P2ATTD1501F |
-
-Every other line had more than 27,000. Stock can change within hours, and PCBWay also buys
-through its own channels. If they report a shortage, approve only equivalents as listed
-above, or supply the part yourself.
+Stock can change within hours, and PCBWay also buys through its own channels. If they report
+a shortage, approve only equivalents as listed above, or supply the part yourself.
 
 <!-- TODO after ordering: note what you ordered (quantity, finish), price, lead time, and any
 questions PCBWay's engineers asked, so others can order the same way. -->

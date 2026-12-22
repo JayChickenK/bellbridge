@@ -1,7 +1,8 @@
-# Draws the pictures of the main README: connections.svg (wiring), bells.svg (how the two
-# bells are told apart) and board.svg (the board explained). The board in them is the real
-# one: outline, parts, pads and tracks come from hardware/generate.py, which places and
-# routes them first (under a minute). Run it again after a layout change:
+# Draws the pictures of the main README, connections.svg (wiring), bells.svg (how the two bells
+# are told apart) and board.svg (the board explained), and contacts.svg for the installation
+# guide (where the terminals are on the handset). The BellBridge board in them is the real one:
+# outline, parts, pads and tracks come from hardware/generate.py, which places and routes them
+# first (under a minute). Run it again after a layout change:
 #
 #     python docs/images/draw.py
 
@@ -335,6 +336,70 @@ def board():
     pic.save("board.svg")
 
 
+def contacts():
+    # Where terminals 1-6 are on the board of the Ritto 7630 (HW:15 and HW:16), simplified from the
+    # photos of ritto-esp and quhfan.de; positions in mm from the board's upper left corner.
+    pic = Picture(680, 536, "Where terminals 1 to 6 are on the board of the Ritto 7630")
+    left, top, s = 60, 84, 7.0
+
+    def px(x):
+        return left + x * s
+
+    def py(y):
+        return top + y * s
+
+    def button(x, y, name, side):
+        pic.rect(px(x) - 21, py(y) - 21, 42, 42, "#8a7f78", radius=4)
+        pic.dot(px(x), py(y), 10, "#5f5650")
+        pic.text(px(x) + 28 * side, py(y) + 5, name, 13.5, 400, MUTED, "start" if side > 0 else "end")
+
+    # board with the opening for the handset cord, chip, capacitors, handset socket and buttons
+    edge = [(0, 0), (78.5, 0), (78.5, 54), (46, 54), (46, 48), (35, 48), (35, 54), (0, 54)]
+    pic.path("M" + " L".join(f"{px(x):.1f},{py(y):.1f}" for x, y in edge) + " Z", "#8f99a3", 1.6, fill=BUS_SIDE)
+    pic.rect(px(47.5), py(11.5), 7.5 * s, 12 * s, CHIP, radius=2)
+    for x, y in ((28.5, 21), (71, 13)):
+        pic.dot(px(x), py(y), 3.1 * s, "#c8cdd2", "#8f99a3", 1.2)
+    pic.rect(px(34.5), py(29), 11.5 * s, 16 * s, CHIP, radius=4)
+    pic.text(px(40.25), py(36.5), "handset", 13, 400, PAPER, "middle")
+    pic.text(px(40.25), py(39), "socket", 13, 400, PAPER, "middle")
+    button(24.5, 31, "Einstellen", -1)
+    button(68.5, 33.5, "Lautst.", -1)
+    button(68.5, 46, "TÜ", -1)
+    pic.text(px(3), py(51), "Ritto 7630, board HW:16", 14.5, 600)
+
+    # green plug of the bus cable
+    pic.rect(px(8), top - 58, 14.5 * s, 58 + 5 * s, "#3fae6b", "#23784a", 1.2, 3)
+    for i, name in enumerate(("a", "b", "ED", "ED")):
+        pic.text(px(10 + 3.5 * i), top - 34, name, 13, 700, PAPER, "middle")
+    pic.text(px(15.25), top - 6, "bus cable", 13, 400, PAPER, "middle")
+
+    # edge contacts; the wired ones have a tag with their number and BellBridge's wire
+    def finger(x, y, h, color):
+        pic.rect(px(x) - 5, y, 10, h, color, radius=1.5)
+
+    def contact(number, wire, x, bottom, tag_x, note=None):
+        color = WIRE[wire] if wire in WIRE else RED
+        y = py(54) - 34 if bottom else top
+        tag_y = py(54) + 40 if bottom else top - 44
+        width = 9.4 * len(f"{number} {wire}") + 20
+        pic.line([(px(x), y + 34 if bottom else y), (tag_x, tag_y - 13 if bottom else tag_y + 13)], color, 2.5)
+        finger(x, y, 34, color)
+        pic.rect(tag_x - width / 2, tag_y - 13, width, 26, PAPER, color, 3, 13)
+        pic.text(tag_x, tag_y + 5.2, f"{number} {wire}", 15, 700, INK if wire in WIRE else RED, "middle")
+        if note:
+            pic.text(tag_x + width / 2 + 9, tag_y + 5, note, 13.5, 600 if color == RED else 400, color if color == RED else MUTED)
+
+    for i in range(7):
+        finger(48.3 + 2.4 * i, py(54) - 34, 34, "#aab2ba")
+    contact(1, "GND", 27.0, False, 268)
+    contact(2, "CHIME", 29.3, False, 360)
+    contact(3, "+24 V", 31.6, False, 462, "never connect")
+    contact(4, "FLOOR", 48.3, True, 330)
+    contact(5, "DOOR", 53.1, True, 430)
+    contact(6, "GND", 55.5, True, 522, "same as 1")
+    pic.save("contacts.svg")
+
+
 def main():
     with contextlib.redirect_stdout(io.StringIO()):
         gen.place_all()
@@ -343,7 +408,8 @@ def main():
     connections()
     bells()
     board()
-    print("connections.svg, bells.svg and board.svg written to", HERE.relative_to(HERE.parents[1]))
+    contacts()
+    print("connections.svg, bells.svg, board.svg and contacts.svg written to", HERE.relative_to(HERE.parents[1]))
 
 
 if __name__ == "__main__":

@@ -12,10 +12,10 @@ through [ESPHome](https://esphome.io/), with no cloud. PCBWay assembles it compl
 
 <!-- TODO after testing: replace the warning, e.g.
 > [!NOTE]
-> **Built and tested:** v2.0 on a Ritto 7630 (YYYY-MM-DD), see the [test report](docs/testing.md).
+> **Built and tested:** v2.1 on a Ritto 7630 (YYYY-MM-DD), see the [test report](docs/testing.md).
 -->
 > [!WARNING]
-> **Not tested yet:** v2.0 is designed and checked, but no v2.0 board has been built. See the
+> **Not tested yet:** v2.1 is designed and checked, but no v2.1 board has been built. See the
 > [changelog](CHANGELOG.md).
 
 ## What you get
@@ -48,14 +48,14 @@ signals with an oscilloscope.
   <img src="docs/images/board.svg" width="720" alt="The board from above: on the USB side the ESP32-C6 module with its antenna, the regulator and USB-C; on the intercom side the screw terminal. Between them runs the isolation gap, which the DOOR, CHIME and FLOOR signals cross as light in three optocouplers.">
 </p>
 
-<!-- TODO after building: show photos of v2.0 here instead of the render, e.g.
+<!-- TODO after building: show photos of v2.1 here instead of the render, e.g.
 docs/images/assembled-top.jpg and docs/images/installed.jpg -->
 
-| v2.0 (render) | v1.0, the only version built so far |
+| v2.1 (render) | v1.0, the only version built so far |
 | --- | --- |
-| ![BellBridge v2.0 with all parts, render](docs/images/render-assembled.png) | ![BellBridge v1.0, assembled](docs/images/v1.0-assembled-angle.jpg) |
+| ![BellBridge v2.1 with all parts, render](docs/images/render-assembled.png) | ![BellBridge v1.0, assembled](docs/images/v1.0-assembled-angle.jpg) |
 
-| | BellBridge v2.0 |
+| | BellBridge v2.1 |
 | --- | --- |
 | Size | 27.5 × 28 mm with the antenna; tallest part 8.4 mm |
 | Controller | ESP32-C6-MINI-1-N4, Wi-Fi 6, 4 MB flash |
@@ -81,15 +81,18 @@ The circuit, the parts list and the design checks are in
 
 ## Versions
 
-v2.0 is the current version. All versions have the same circuit, terminal order and GPIOs, so
-the firmware runs on every one. The changelog [compares them](CHANGELOG.md#versions-at-a-glance)
-and lists what changed; each version's order files are attached to its
-[release](https://github.com/JayChickenK/bellbridge/releases).
+v2.1 is the current version. Do not build an earlier one unchanged: it loads the handset's
+apartment-bell line too heavily ([details](CHANGELOG.md#21---2026-12-22)). All versions have the
+same terminal order and GPIOs, so the firmware runs on every one. The changelog
+[compares them](CHANGELOG.md#versions-at-a-glance); each version's order files are attached to
+its [release](https://github.com/JayChickenK/bellbridge/releases).
 
 ## Credits and license
 
 - [duramson/ritto-esp](https://github.com/duramson/ritto-esp): reverse engineering of the
   7630, the circuit and the ESPHome firmware this board is built on (MIT License).
+- [eibach/ritto-twinbus](https://github.com/eibach/ritto-twinbus): traced circuit of the 7630
+  and bus measurements, which the bell inputs are designed for.
 - [deh0511.de](https://deh0511.de/twinbus/) and
   [quhfan.de](https://quhfan.de/post/ritto-twinbus-7630-smart-home-assistant/): terminal
   pinout of the 7630.

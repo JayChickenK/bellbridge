@@ -1,7 +1,7 @@
 # BellBridge firmware (ESPHome)
 
 [`ritto-intercom.yaml`](ritto-intercom.yaml) is the ESPHome configuration for BellBridge
-(v1.0, v1.1, v1.12 to v1.15 and v2.0 use the same GPIOs).
+(v1.0, v1.1, v1.12 to v1.15, v2.0 and v2.1 use the same GPIOs).
 It is the configuration of [duramson/ritto-esp](https://github.com/duramson/ritto-esp)
 adapted to this board:
 
@@ -9,6 +9,7 @@ adapted to this board:
 - GPIO19 (door opener), GPIO20 (floor/apartment) and GPIO18 (chime) instead of the XIAO
   pins D8/D9/D10.
 - No XIAO antenna switch (the module has a PCB antenna and no RF switch).
+- No internal pull-ups on the two bell inputs: every version has them on the board (R4, R5).
 - Encrypted Home Assistant API; firmware updates over Wi-Fi (OTA) need a password.
 - The bell logic runs in scripts with mode `restart`, so a repeated ring extends the 4 s
   window. In ritto-esp a second copy ran in parallel, and two presses on the apartment
@@ -24,7 +25,7 @@ Validated with ESPHome 2026.8.2, 2026.11.0 and 2026.12.2 (`esphome config`). Com
 ESPHome 2026.12.2 (ESP-IDF 6.1.1): the image takes 863 kB, 47 % of the 1.75 MB app partition,
 so OTA updates have room; RAM use is 32 %. The only warning is ESPHome's note on the OTA
 password (see [Security](#security)).
-<!-- TODO after testing: "Built and flashed with ESPHome <version> on BellBridge v2.0." -->
+<!-- TODO after testing: "Built and flashed with ESPHome <version> on BellBridge v2.1." -->
 
 ## Entities in Home Assistant
 
@@ -44,6 +45,10 @@ password (see [Security](#security)).
 | `sensor.ritto_intercom_esphome_version` | ESPHome version of the firmware (diagnostic) |
 
 The raw inputs and the opener output are internal and not exposed.
+
+The handset sends one door-release signal per press, as the bus logs of
+[eibach/ritto-twinbus](https://github.com/eibach/ritto-twinbus) show. So a longer Door Open Duration
+probably does not make the door buzz longer; the default of 0.5 s should do.
 
 ## First flash (USB-C)
 
@@ -97,7 +102,7 @@ rings while it is on gets in, so leave it off otherwise and limit who can switch
 Home Assistant.
 
 The delay after the ring is the substitution `auto_open_delay` at the top of the YAML
-file. Check it on your intercom ([testing.md](../docs/testing.md), 4.8): if the door does
+file. Check it on your intercom ([testing.md](../docs/testing.md), 4.9): if the door does
 not buzz while the Ritto is still ringing, raise it.
 
 ## Security

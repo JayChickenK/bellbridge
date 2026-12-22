@@ -1,4 +1,4 @@
-# BellBridge (v1.0, v1.1, v1.12 to v1.15 and v2.0) - ESPHome firmware for the Ritto 7630 TwinBus intercom board.
+# BellBridge (v1.0, v1.1, v1.12 to v1.15, v2.0 and v2.1) - ESPHome firmware for the Ritto 7630 TwinBus intercom board.
 #
 # Based on esphome/ritto-intercom.yaml from https://github.com/duramson/ritto-esp
 # (MIT License, Copyright (c) 2026 Cedrik Theesen). Ids and entity names are unchanged, so
@@ -8,8 +8,8 @@
 #
 # Pin map (BellBridge GPIO = XIAO pin of the ritto-esp perfboard build):
 #   GPIO19 = D8   door opener: R1 150 ohm -> OK1, pulls terminal DOOR (TUER) to bus GND
-#   GPIO20 = D9   apartment bell: terminal FLOOR (ETAGE) -> R3 -> OK3, 10 k pull-up R5
-#   GPIO18 = D10  chime: terminal CHIME (KLINGEL) -> R2 -> OK2, 10 k pull-up R4
+#   GPIO20 = D9   apartment bell: terminal FLOOR (ETAGE) -> R3 -> OK3, pull-up R5
+#   GPIO18 = D10  chime: terminal CHIME (KLINGEL) -> R2 -> OK2, pull-up R4
 
 substitutions:
   # BellBridge: how long after a street-door ring "Auto Open" opens the door.
@@ -138,9 +138,10 @@ binary_sensor:
   - platform: gpio
     pin:
       number: GPIO20  # BellBridge (XIAO D9)
+      # BellBridge: no internal pull-up, R5 on the board does that. The handset gives OK3 only a
+      # small LED current, so OK3 should not have to pull against a second resistor.
       mode:
         input: true
-        pullup: true  # R5 10 k on the board does the same
     id: apartment_raw
     internal: true
     filters:
@@ -154,8 +155,7 @@ binary_sensor:
     pin:
       number: GPIO18  # BellBridge (XIAO D10)
       mode:
-        input: true
-        pullup: true  # R4 10 k on the board does the same
+        input: true  # BellBridge: no internal pull-up, R4 on the board does that
       inverted: true  # signal is pulled to GND on ring
     id: main_door_raw
     internal: true
@@ -225,7 +225,8 @@ button:
     name: "Restart"
 
 number:
-  # BellBridge: length of the door-opener pulse, kept across restarts.
+  # BellBridge: length of the door-opener pulse, kept across restarts. The handset sends one
+  # door-release telegram per press, so a longer pulse probably does not buzz the door longer.
   - platform: template
     name: "Door Open Duration"
     id: door_open_duration

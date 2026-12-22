@@ -6,9 +6,10 @@ Item #,*Designator,*Qty,Manufacturer,*Mfg Part #,Description / Value,Vendor Part
 5,J2,1,HRO,TYPE-C-31-M-12,"USB-C receptacle 16P, SMD with through-hole shell lugs",C165948,USB_C_HRO_TYPE-C-31-M-12,SMD,No substitute
 6,"OK1, OK2, OK3",3,Toshiba,"TLP293(GB-TPL,E","Optocoupler SO4, transistor output, CTR rank GB (100-600 %), 80 V",C77656,Toshiba_SO4_TLP293,SMD,No substitute
 7,R1,1,UNI-ROYAL,0402WGF1500TCE,Resistor 150 ohm 1 % 62.5 mW 0402,C25082,R_0402,SMD,"Equivalent OK: same value, size and rating"
-8,"R2, R3",2,Vishay,CRCW08051K50FKEAHP,"Resistor 1.5 kohm 1 % 0.5 W 0805, pulse-proof thick film",C2078268,R_0805,SMD,"Any 1.5k 0805, min. 0.5 W, e.g. Panasonic ERJ-P06F1501V, KOA SG73P2ATTD1501F"
-9,"R4, R5, R6, R8, R12",5,UNI-ROYAL,0402WGF1002TCE,Resistor 10 kohm 1 % 62.5 mW 0402,C25744,R_0402,SMD,"Equivalent OK: same value, size and rating"
-10,"R7, R10",2,UNI-ROYAL,0402WGF5101TCE,Resistor 5.1 kohm 1 % 62.5 mW 0402,C25905,R_0402,SMD,"Equivalent OK: same value, size and rating"
-11,"C1, C3, C6",3,CCTC,TCC0603X5R106K250CT,Capacitor 10 uF 25 V X5R 0603,C7393892,C_0603,SMD,"Equivalent OK: same value, size and dielectric, same or higher voltage"
-12,C2,1,Samsung,CL10A226MQ8NRNE,Capacitor 22 uF 6.3 V X5R 0603,C159801,C_0603,SMD,"Equivalent OK: same value, size and dielectric, same or higher voltage"
-13,"C4, C5, C7",3,Murata,GRM155R71C104KA88D,Capacitor 100 nF 16 V X7R 0402,C71629,C_0402,SMD,"Equivalent OK: same value, size and dielectric, same or higher voltage"
+8,"R2, R3",2,UNI-ROYAL,0805W8F1002T5E,Resistor 10 kohm 1 % 125 mW 0805,C17414,R_0805,SMD,"Equivalent OK: same value, size and rating"
+9,"R4, R5",2,UNI-ROYAL,0402WGF1003TCE,Resistor 100 kohm 1 % 62.5 mW 0402,C25741,R_0402,SMD,"Equivalent OK: same value, size and rating"
+10,"R6, R8, R12",3,UNI-ROYAL,0402WGF1002TCE,Resistor 10 kohm 1 % 62.5 mW 0402,C25744,R_0402,SMD,"Equivalent OK: same value, size and rating"
+11,"R7, R10",2,UNI-ROYAL,0402WGF5101TCE,Resistor 5.1 kohm 1 % 62.5 mW 0402,C25905,R_0402,SMD,"Equivalent OK: same value, size and rating"
+12,"C1, C3, C6",3,CCTC,TCC0603X5R106K250CT,Capacitor 10 uF 25 V X5R 0603,C7393892,C_0603,SMD,"Equivalent OK: same value, size and dielectric, same or higher voltage"
+13,C2,1,Samsung,CL10A226MQ8NRNE,Capacitor 22 uF 6.3 V X5R 0603,C159801,C_0603,SMD,"Equivalent OK: same value, size and dielectric, same or higher voltage"
+14,"C4, C5, C7",3,Murata,GRM155R71C104KA88D,Capacitor 100 nF 16 V X7R 0402,C71629,C_0402,SMD,"Equivalent OK: same value, size and dielectric, same or higher voltage"

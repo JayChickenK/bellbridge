@@ -7,7 +7,7 @@ you go, then add the result to the [main README](../README.md).
 
 | | |
 | --- | --- |
-| Board revision | v2.0 |
+| Board revision | v2.1 |
 | Boards received / tested | |
 | PCBWay order (date, finish) | |
 | ESPHome version | |
@@ -18,7 +18,7 @@ you go, then add the result to the [main README](../README.md).
 The board has no room for part names, so use this picture to find the parts. The supply pads
 are in colour, which also helps with the measurements in section 2.
 
-![BellBridge v2.0, top side with the part names](../hardware/plots/parts.svg)
+![BellBridge v2.1, top side with the part names](../hardware/plots/parts.svg)
 
 | # | Check | Expected | Result |
 | --- | --- | --- | --- |
@@ -53,32 +53,33 @@ are joined during the test. The tests still work, but the isolation is bypassed.
 | 3.4 | Home Assistant | device adopted with the API key; the entities listed in `firmware/README.md` present | |
 | 3.5 | Wi-Fi signal on the bench | record dBm and distance | |
 | 3.6 | CHIME: 5 V for about 0.5 s | "Doorbell Main" on for 4 s | |
-| 3.7 | FLOOR held at 5 V, then pulled to GND for about 0.5 s | "Doorbell Apartment" on for 4 s | |
+| 3.7 | FLOOR connected to 5 V through a 10 kΩ resistor, as in the handset; then pulled to GND for about 0.5 s | about 3.0 V on FLOOR at rest, no ring; then "Doorbell Apartment" on for 4 s | |
 | 3.8 | FLOOR pulled to GND, CHIME pulse within 4 s | only "Doorbell Apartment" | |
 | 3.9 | DOOR: 5 V through 1 kΩ to DOOR, voltmeter DOOR ↔ GND, press "Open Door" | about 5 V idle, below 0.4 V for 0.5 s | |
 | 3.10 | Same setup, unplug and replug USB, wait for the boot | DOOR stays high, no pulse | |
-| 3.11 | Current into CHIME or FLOOR at 5 V (optional) | about 2.5 mA | |
+| 3.11 | Current into CHIME at 5 V (optional) | about 0.4 mA | |
 | 3.12 | FLOOR pulled to GND twice, 3 s apart; CHIME pulse about 1.6 s after the second | only "Doorbell Apartment", on until 4 s after the second | |
 | 3.13 | Setup of 3.9, "Door Open Duration" set to 2 s, press "Open Door"; then restart the board | DOOR below 0.4 V for 2 s; the setting is still 2 s after the restart | |
 | 3.14 | Setup of 3.9, "Auto Open" on, CHIME pulse; then the sequence of 3.8 | "Doorbell Main" and DOOR low about 2 s after the pulse; the sequence of 3.8 does not open | |
 | 3.15 | "Auto Open" on, then restart the board | "Auto Open" is off after the restart | |
 | 3.16 | "Auto Open Time" 1 min, "Auto Open" on; then "Auto Open Time" 0, "Auto Open" on | off again after about 1 min; with 0 it stays on until switched off | |
 
-Keep FLOOR at 5 V during the bench tests, as on the intercom. With FLOOR open, the input
-reads as a held apartment button.
+Keep FLOOR connected to 5 V through the 10 kΩ resistor during all bench tests. With FLOOR
+open, the input reads as a held apartment button.
 
 ## 4. On the intercom
 
 | # | Check | Expected | Result |
 | --- | --- | --- | --- |
-| 4.1 | Street bell | only "Doorbell Main" | |
-| 4.2 | Apartment bell, short press | only "Doorbell Apartment" | |
-| 4.3 | Apartment bell, long press (more than 2 s) | only "Doorbell Apartment" | |
-| 4.4 | "Open Door" in Home Assistant | street door buzzes | |
-| 4.5 | Handset with BellBridge connected | rings and opens the door as before | |
-| 4.6 | Wi-Fi signal, installed | record dBm (−75 dBm or better is comfortable) | |
-| 4.7 | Line levels with BellBridge connected (optional) | KLINGEL pulse and ETAGE idle at about 5 V | |
-| 4.8 | "Auto Open" on, street bell; turn it off afterwards | street door buzzes about 2 s after the ring | |
+| 4.1 | Voltage on terminal 4 against terminal 1, BellBridge connected, no bell pressed | 3.0–3.5 V; if it is below 2.5 V, disconnect FLOOR, as the handset may then take the apartment button for pressed ([why](../hardware/README.md#signals)) | |
+| 4.2 | Street bell | only "Doorbell Main" | |
+| 4.3 | Apartment bell, short press | only "Doorbell Apartment" | |
+| 4.4 | Apartment bell, long press (more than 2 s) | only "Doorbell Apartment" | |
+| 4.5 | "Open Door" in Home Assistant | street door buzzes | |
+| 4.6 | Handset with BellBridge connected | rings for the street bell and for the apartment bell, opens the door as before | |
+| 4.7 | Wi-Fi signal, installed | record dBm (−75 dBm or better is comfortable) | |
+| 4.8 | Ringer muted on the handset, then street bell (optional) | record whether "Doorbell Main" still appears | |
+| 4.9 | "Auto Open" on, street bell; turn it off afterwards | street door buzzes about 2 s after the ring | |
 
 ## 5. Long-term
 
@@ -88,7 +89,7 @@ reads as a held apartment button.
 
 ## Problems found
 
-<!-- TODO: list every problem, its workaround, and whether it needs a hardware change (v2.1).
+<!-- TODO: list every problem, its workaround, and whether it needs a hardware change (v2.2).
 If none: "None." -->
 
 ## Photos

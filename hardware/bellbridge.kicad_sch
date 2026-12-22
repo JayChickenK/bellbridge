@@ -5219,7 +5219,7 @@
     (effects (font (size 1.27 1.27)) (justify left top))
     (uuid "ebd2b108-cc45-41ef-81d5-eb4333c16f50")
   )
-  (text "BellBridge v2.0 - Ritto 7630 TwinBus interface, ESP32-C6-MINI-1"
+  (text "BellBridge v2.1 - Ritto 7630 TwinBus interface, ESP32-C6-MINI-1"
     (at 30.48 30.48 0)
     (effects (font (size 3 3) (thickness 0.6) (bold yes)) (justify left bottom))
     (uuid "96f28923-e44a-48e0-a7cf-fc58c20129c7")
@@ -6586,7 +6586,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "100k"
 			(at 276.86 121.92 90)
 			(effects
 				(font
@@ -6612,7 +6612,7 @@
 				)
 			)
 		)
-		(property "Description" "UNI-ROYAL 0402WGF1002TCE LCSC C25744"
+		(property "Description" "UNI-ROYAL 0402WGF1003TCE LCSC C25741"
 			(at 276.86 121.92 0)
 			(hide yes)
 			(effects
@@ -6646,7 +6646,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "100k"
 			(at 276.86 167.64 90)
 			(effects
 				(font
@@ -6672,7 +6672,7 @@
 				)
 			)
 		)
-		(property "Description" "UNI-ROYAL 0402WGF1002TCE LCSC C25744"
+		(property "Description" "UNI-ROYAL 0402WGF1003TCE LCSC C25741"
 			(at 276.86 167.64 0)
 			(hide yes)
 			(effects
@@ -6706,7 +6706,7 @@
 				)
 			)
 		)
-		(property "Value" "1.5k 0.5W"
+		(property "Value" "10k"
 			(at 325.12 132.715 90)
 			(effects
 				(font
@@ -6732,7 +6732,7 @@
 				)
 			)
 		)
-		(property "Description" "Vishay CRCW08051K50FKEAHP LCSC C2078268"
+		(property "Description" "UNI-ROYAL 0805W8F1002T5E LCSC C17414"
 			(at 325.12 129.54 0)
 			(hide yes)
 			(effects
@@ -6766,7 +6766,7 @@
 				)
 			)
 		)
-		(property "Value" "1.5k 0.5W"
+		(property "Value" "10k"
 			(at 325.12 178.435 90)
 			(effects
 				(font
@@ -6792,7 +6792,7 @@
 				)
 			)
 		)
-		(property "Description" "Vishay CRCW08051K50FKEAHP LCSC C2078268"
+		(property "Description" "UNI-ROYAL 0805W8F1002T5E LCSC C17414"
 			(at 325.12 175.26 0)
 			(hide yes)
 			(effects

@@ -1,7 +1,7 @@
 # Installing BellBridge at a Ritto 7630
 
 > [!CAUTION]
-> The TwinBus runs on about 24 V DC and is shared by every flat in the building. A short
+> The TwinBus runs on about 24 to 30 V DC and is shared by every flat in the building. A short
 > between bus lines can disturb the whole intercom system. **Never connect Ritto
 > terminal 3 (+24 V) to BellBridge.** In a rented flat the intercom usually belongs to the
 > building, so ask before you modify it.
@@ -20,16 +20,31 @@ Flash and bench-test the board first ([firmware/README.md](../firmware/README.md
 
 ## Terminals
 
-The 7630 board's connection points (from
-[ritto-esp](https://github.com/duramson/ritto-esp#reverse-engineering-the-bus), confirmed
-by [quhfan.de](https://quhfan.de/post/ritto-twinbus-7630-smart-home-assistant/) and
-[deh0511.de](https://deh0511.de/twinbus/)):
+BellBridge connects to bare contact fingers on two edges of the 7630's board, not to the green
+plug of the bus cable:
+
+![Where terminals 1 to 6 are on the board of the Ritto 7630](images/contacts.svg)
+
+The numbers are not printed on the board. Terminals 1, 2 and 3 are the three contacts at the
+top edge, right of the green plug. At the bottom edge there are seven: from the left, 4 is
+the first, 5 the third and 6 the fourth. The second one belongs to the handset's light
+button; leave it free. The older board HW:15 has the contacts in the same places. ritto-esp's
+build has thin wires soldered to them.
+
+Terminals 1 and 6 are the handset's own ground, behind its bridge rectifier. They are not the
+bus wire a or b, so never connect J1's GND to the green plug.
+
+The signals are from
+[ritto-esp](https://github.com/duramson/ritto-esp#reverse-engineering-the-bus), confirmed by
+[quhfan.de](https://quhfan.de/post/ritto-twinbus-7630-smart-home-assistant/) (with a photo of
+the contacts), [deh0511.de](https://deh0511.de/twinbus/) and the circuit traced by
+[eibach/ritto-twinbus](https://github.com/eibach/ritto-twinbus):
 
 | Ritto terminal | Signal | BellBridge J1 |
 | --- | --- | --- |
 | 1 | GND | GND (1 or 6, one is enough) |
 | 2 | KLINGEL, chime: ~5 V pulse on any ring | CHIME |
-| 3 | +24 V bus voltage | **not connected** |
+| 3 | +24 V: the rectified bus voltage, up to about 30 V | **not connected** |
 | 4 | ETAGE, floor: idles at ~5 V, drops to GND on an apartment ring | FLOOR |
 | 5 | door opener: buzzes when pulled to GND | DOOR |
 | 6 | GND | GND (1 or 6, one is enough) |
@@ -43,11 +58,14 @@ the numbers, not by the order:
 ## Steps
 
 1. **Measure before connecting anything.** With the intercom idle, measure against
-   terminal 1: terminal 2 about 0 V, terminal 4 about 5 V, terminal 3 about 24 V. Ring the
+   terminal 1: terminal 2 about 0 V, terminal 4 about 5 V, terminal 3 about 24 to 30 V. Ring the
    street bell: terminal 2 rises to about 5 V for about half a second. If your board
    behaves differently, stop and compare with the ritto-esp measurements.
 2. **Wire it.** Connect DOOR to 5, CHIME to 2, FLOOR to 4 and GND to 1 (or 6), as in the
-   ritto-esp build. Check that no wire touches terminal 3 or a neighbouring contact.
+   ritto-esp build. Check that no wire touches terminal 3 or a neighbouring contact. Then
+   measure terminal 4 again: with BellBridge connected it should read about 3.0 to 3.5 V. If
+   it is below 2.5 V, disconnect FLOOR, because the handset may then take the apartment button
+   for pressed.
 3. **Place the board** with the antenna up and the cables down: USB-C and J1 sit side by
    side on the bottom edge, so the USB cable and the bus wires both leave the board
    downward. The module's antenna is the part beyond its metal shield that sticks out

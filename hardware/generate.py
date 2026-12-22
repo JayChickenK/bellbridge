@@ -1,4 +1,4 @@
-# BellBridge v2.0: generator for the PCBWay-assembled Ritto 7630 TwinBus / ESP32-C6 board.
+# BellBridge v2.1: generator for the PCBWay-assembled Ritto 7630 TwinBus / ESP32-C6 board.
 # Writes the KiCad board, BOM and CPL and, when KiCad's DRC is clean, the PCBWay order zip.
 # Millimetres, KiCad 20240108. KiCad reads this file with the origin at the TOP left and Y
 # pointing DOWN: y = 0 is the top edge of the top view, y = BOARD_H the bottom edge. Footprints
@@ -55,6 +55,10 @@
 # v2.0, parts list of 2026-12-21: other part numbers for R2/R3 and all capacitors, as LCSC had
 # none or hardly any of the first ones. Same values, sizes and footprints, at least the same
 # ratings; the copper is unchanged. render_parts() draws plots/parts.svg, the part names.
+# v2.1: the copper of v2.0. R2/R3 10k (standard 0805) instead of 1.5k 0.5 W and the pull-ups
+# R4/R5 100k instead of 10k: the handset holds ETAGE (FLOOR) at 5 V through only 10k, as traced by
+# eibach/ritto-twinbus, and 1.5k plus OK3's LED would pull it down to 1.6-1.9 V, where the
+# handset's PIC (at least 2.0 V for a high) may take the apartment button for pressed.
 
 from __future__ import annotations
 
@@ -71,7 +75,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-NAME, VERSION = "BellBridge", "2.0"
+NAME, VERSION = "BellBridge", "2.1"
 SLUG = NAME.lower()
 BOARD_W = 27.5
 BOARD_H = 28.0
@@ -624,29 +628,34 @@ def place_all():
     r4 = (-0.93, -0.47, 0.93, 0.47)
     c4 = (-0.91, -0.46, 0.91, 0.46)
     r8 = (-1.68, -0.95, 1.68, 0.95)
-    res_in = ("smd", "Vishay", "CRCW08051K50FKEAHP", "C2078268", r8)
+    res_in = ("smd", uni, "0805W8F1002T5E", "C17414", r8)
     # Input resistors under the optocoupler column, each with its bus-side pad right above its
     # terminal pin, their pads 0.25 mm below the LED_FLOOR track that runs along the barrier
-    # step (see route()). 0805 pulse-proof thick film, 0.5 W at 70 C (see the hardware README).
+    # step (see route()). 10k: FLOOR must not load the handset's ETAGE line, which is only pulled
+    # up through 10k; it then idles at 3.0-3.5 V (see the hardware README). With a wire on the bus
+    # voltage by mistake (about 30 V) a resistor takes 80 mW of its 125 mW.
     yr = round(YK + ISO_HALF + 1.25, 3)
-    add_part("R3", "1.5k 0.5W", "R_0805", 19.50, yr, 0, r0805_pads("LED_FLOOR", "FLOOR"), *res_in)
-    add_part("R2", "1.5k 0.5W", "R_0805", 23.87, yr, 180, r0805_pads("LED_CHIME", "CHIME"), *res_in)
+    add_part("R3", "10k", "R_0805", 19.50, yr, 0, r0805_pads("LED_FLOOR", "FLOOR"), *res_in)
+    add_part("R2", "10k", "R_0805", 23.87, yr, 180, r0805_pads("LED_CHIME", "CHIME"), *res_in)
     # CC pull-downs above the receptacle's pad row, CC1 left of the ESD array's VBUS capacitor,
     # CC2 right of the D+/D- pair.
     add_part("R7", "5.1k", "R_0402", round(j2x - 4.95, 3), 19.15, 0, r0402_pads("GND_MCU", "CC1"), "smd", uni, "0402WGF5101TCE", "C25905", r4)
     add_part("R10", "5.1k", "R_0402", round(j2x + 3.75, 3), 19.45, 180, r0402_pads("GND_MCU", "CC2"), "smd", uni, "0402WGF5101TCE", "C25905", r4)
     # Column between the module and the optocouplers, each part level with its optocoupler pin:
     # GPIO20 pull-up (OK3), LED resistor (OK1's anode), GPIO19 pull-down, GPIO18 pull-up (OK2).
+    # The pull-ups are 100k, so that OK3 only has to sink 25 uA of the 0.15 mA or more that its
+    # LED current (about 0.2 mA from the handset) guarantees; the firmware leaves the chip's
+    # own pull-ups off, which would need three times as much.
     # R1 is 150 ohm: about 12 mA through OK1's LED, so the TLP293 (CTR rank GB, 100 % min.)
     # sinks at least as much on DOOR (typically twice that).
-    # R6 is the pull-ups' 10k part: against the pin's weak pull-up (about 45k, on only while the
+    # R6 is the 10k part of R8 and R12: against the pin's weak pull-up (about 45k, on only while the
     # chip is held in reset) it keeps GPIO19 near 0.6 V, below the LED's forward voltage, and it
     # costs 0.33 mA while the LED is on.
     xr = round(XB - 4.85, 3)
-    add_part("R5", "10k", "R_0402", xr, round(y3 + 0.125, 3), 90, r0402_pads("GPIO20", "3V3"), "smd", uni, "0402WGF1002TCE", "C25744", r4)
+    add_part("R5", "100k", "R_0402", xr, round(y3 + 0.125, 3), 90, r0402_pads("GPIO20", "3V3"), "smd", uni, "0402WGF1003TCE", "C25741", r4)
     add_part("R1", "150", "R_0402", xr, round(y1 - 1.145, 3), 270, r0402_pads("GPIO19", "LED_DOOR"), "smd", uni, "0402WGF1500TCE", "C25082", r4)
     add_part("R6", "10k", "R_0402", xr, round(y1 + 1.00, 3), 90, r0402_pads("GND_MCU", "GPIO19"), "smd", uni, "0402WGF1002TCE", "C25744", r4)
-    add_part("R4", "10k", "R_0402", xr, round(y2 + 0.125, 3), 90, r0402_pads("GPIO18", "3V3"), "smd", uni, "0402WGF1002TCE", "C25744", r4)
+    add_part("R4", "100k", "R_0402", xr, round(y2 + 0.125, 3), 90, r0402_pads("GPIO18", "3V3"), "smd", uni, "0402WGF1003TCE", "C25741", r4)
     # GPIO8 pull-up under pin 22.
     add_part("R12", "10k", "R_0402", round(U1_X + 3.20, 3), 17.90, 270, r0402_pads("GPIO8", "3V3"), "smd", uni, "0402WGF1002TCE", "C25744", r4)
     # Column left of the module: 100 nF and 22 uF beside pin 3 (Espressif's reference values at
@@ -2439,7 +2448,8 @@ DESCRIPTION = {
     "TYPE-C-31-M-12": "USB-C receptacle 16P, SMD with through-hole shell lugs",
     "TLP293(GB-TPL,E": "Optocoupler SO4, transistor output, CTR rank GB (100-600 %), 80 V",
     "0402WGF1500TCE": "Resistor 150 ohm 1 % 62.5 mW 0402",
-    "CRCW08051K50FKEAHP": "Resistor 1.5 kohm 1 % 0.5 W 0805, pulse-proof thick film",
+    "0805W8F1002T5E": "Resistor 10 kohm 1 % 125 mW 0805",
+    "0402WGF1003TCE": "Resistor 100 kohm 1 % 62.5 mW 0402",
     "0402WGF1002TCE": "Resistor 10 kohm 1 % 62.5 mW 0402",
     "0402WGF5101TCE": "Resistor 5.1 kohm 1 % 62.5 mW 0402",
     "TCC0603X5R106K250CT": "Capacitor 10 uF 25 V X5R 0603",
@@ -2470,8 +2480,6 @@ def bom_note(part):
     # Sourcing note for the "Customer Reply" column.
     if part.mpn in NO_SUBSTITUTE:
         return "No substitute"
-    if part.ref in ("R2", "R3"):
-        return "Any 1.5k 0805, min. 0.5 W, e.g. Panasonic ERJ-P06F1501V, KOA SG73P2ATTD1501F"
     if part.ref == "U2":
         return "Alt. Diodes AP7366-33W5-7 (same pinout)"
     if part.ref.startswith("R"):
@@ -2620,8 +2628,8 @@ def write_remarks(path: Path):
         "GND_MCU and GND_BUS are separate. "
         "TP1/TP2 (back): bare pads. "
         "Panel: tab-route, 7 mm free above each board, tabs only: left edge 0.2-2.1, right edge 10.8-16.9 mm from top. "
-        "No substitutes for U1, U3, OK1-OK3, J1, J2. R2/R3: 1.5k 0805, min. 0.5 W. "
-        "Other R/C: equivalents OK. "
+        "No substitutes for U1, U3, OK1-OK3, J1, J2. "
+        "R/C: equivalents OK. 10k: R2/R3 0805, R6/R8/R12 0402. "
         "CPL: mm, origin board lower left, Y up, KiCad CCW angles, J1 at body centre."
     )
     assert len(text) <= 600, f"PCBWay remark is {len(text)} characters, max 600"

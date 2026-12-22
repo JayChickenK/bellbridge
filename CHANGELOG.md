@@ -2,11 +2,12 @@
 
 ## Versions at a glance
 
-All versions have the same circuit, terminal order and GPIOs, and the firmware in this branch
-runs on all of them. Do not use the copy in the v1.0 files: its bell logic has a bug that v1.1
-fixed. Only v1.0 has been built so far (photo below).
+All versions have the same terminal order and GPIOs, and the firmware in this branch runs on
+all of them. Do not use the copy in the v1.0 files: its bell logic has a bug that v1.1 fixed.
+Build v2.1, or give an earlier board v2.1's values for the resistors R2–R5. Only v1.0 has been
+built so far (photo below).
 
-| | v2.0 (current) | [v1.15](https://github.com/JayChickenK/bellbridge/tree/v1.15), [v1.14](https://github.com/JayChickenK/bellbridge/tree/v1.14), [v1.13](https://github.com/JayChickenK/bellbridge/tree/v1.13), [v1.12](https://github.com/JayChickenK/bellbridge/tree/v1.12) and [v1.1](https://github.com/JayChickenK/bellbridge/tree/v1.1) | [v1.0](https://github.com/JayChickenK/bellbridge/tree/v1.0) |
+| | v2.1 (current) and [v2.0](https://github.com/JayChickenK/bellbridge/tree/v2.0) | [v1.15](https://github.com/JayChickenK/bellbridge/tree/v1.15), [v1.14](https://github.com/JayChickenK/bellbridge/tree/v1.14), [v1.13](https://github.com/JayChickenK/bellbridge/tree/v1.13), [v1.12](https://github.com/JayChickenK/bellbridge/tree/v1.12) and [v1.1](https://github.com/JayChickenK/bellbridge/tree/v1.1) | [v1.0](https://github.com/JayChickenK/bellbridge/tree/v1.0) |
 | --- | --- | --- | --- |
 | Board | 27.5 × 22.8 mm; 28.0 mm tall with the antenna | 26.2 × 27.5 mm; 31.4 mm wide with the antenna | 36.4 × 31.5 mm |
 | Antenna | past the top edge, as Espressif recommends | past the left edge, as Espressif recommends | on the board, at its edge |
@@ -14,10 +15,55 @@ fixed. Only v1.0 has been built so far (photo below).
 | Terminal | bottom edge, wires leave downward; DORABO, 2.54 mm, 26–18 AWG | right edge; DORABO, 2.54 mm, 26–18 AWG | KANGNEX, 3.81 mm, 26–16 AWG |
 | USB ESD array | USBLC6-2P6 in the D+/D− path | USBLC6-2P6 in the D+/D− path | USBLC6-2SC6 on side branches |
 | Optocouplers | TLP293 (SO4, 1.27 mm pitch) | LTV-357T (SO-4) | LTV-817S (SMDIP-4) with a milled slot |
-| Passives | 0402, the 10/22 µF capacitors 0603; R2/R3 in 0805, 0.5 W | 0603; R2/R3 in 1210, 0.5 W | 0805; R2/R3 in 2512, 1 W |
+| Passives | 0402, the 10/22 µF capacitors 0603; R2/R3 in 0805 | 0603; R2/R3 in 1210 | 0805; R2/R3 in 2512 |
+| Bell inputs (R2/R3, pull-ups R4/R5) | **v2.1: 10 kΩ, 100 kΩ**; v2.0: 1.5 kΩ 0.5 W, 10 kΩ | 1.5 kΩ 0.5 W, 10 kΩ | 1.5 kΩ 1 W, 10 kΩ |
 | Download mode, reset | test pads on the back, replug USB | test pads on the back, replug USB | BOOT and RESET buttons |
 
 <img src="docs/images/v1.0-assembled-top.jpg" width="360" alt="BellBridge v1.0, assembled, from above">
+
+## [2.1] - 2026-12-22
+
+<!-- TODO after testing: add a line about the test result. -->
+
+Released before the first board was built and tested. The layout of v2.0 with four other
+resistor values, so that BellBridge loads the handset's apartment-bell line much less.
+
+[eibach/ritto-twinbus](https://github.com/eibach/ritto-twinbus) has traced the circuit of the
+Ritto 7630 (board HW:16). It shows that the handset holds terminal 4 (ETAGE, BellBridge's FLOOR)
+at about 5 V through only 10 kΩ. All earlier versions were designed for a strong 5 V source and
+would pull this line down to about 1.6–1.9 V, but the handset's processor is only sure to read
+"not pressed" from 2.0 V up. The handset could ring for no reason or miss the apartment bell.
+This is calculated, not measured; ritto-esp loads the line even more and works in practice.
+
+### Changed from v2.0
+
+- R2 and R3, the resistors in front of the bell inputs, are 10 kΩ instead of 1.5 kΩ. FLOOR then
+  idles at 3.0–3.5 V. They are standard 0805 parts (UNI-ROYAL 0805W8F1002T5E, LCSC C17414)
+  instead of the 0.5 W ones.
+- The pull-ups R4 and R5 are 100 kΩ instead of 10 kΩ (UNI-ROYAL 0402WGF1003TCE, LCSC C25741), to
+  match the smaller LED current. OK3 can now sink at least six times the current that its
+  pull-up needs; on v2.0 it was only 0.9 to 1.6 times.
+- If a CHIME or FLOOR wire lands on Ritto terminal 3 by mistake, the resistor stays within its
+  rating even at the bus voltage that ritto-twinbus measured, 30.45 V: it takes 0.08 W of its
+  0.125 W. The 1.5 kΩ resistors would have taken 0.53 W, slightly more than their 0.5 W; the
+  earlier statement assumed 24 V. The GND wire is still not covered.
+- The back silkscreen reads "BellBridge v2.1". Copper, drill files and CPL are those of v2.0. The
+  BOM has 14 lines (v2.0: 13).
+
+To change an earlier board, replace R2 and R3 by 10 kΩ and R4 and R5 by 100 kΩ. They have the
+same names on every version.
+
+### Guides
+
+- The installation guide shows where terminals 1 to 6 are on the handset's board, and says that
+  the bus can carry about 30 V, not only 24 V.
+- The test guide checks the voltage on terminal 4 with BellBridge connected and that the handset
+  still rings for both bells.
+
+### Firmware
+
+- The chip's internal pull-ups on GPIO18 and GPIO20 are off; the ones on the board do the job.
+  On earlier boards this gives the inputs a little more margin too. It runs on all versions.
 
 ## [2.0] - 2026-11-25, parts list updated 2026-12-21
 
