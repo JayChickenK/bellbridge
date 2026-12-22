@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 352" width="680" height="352" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" role="img">
+<title>How the signals tell the street bell from the apartment bell</title>
+<rect x="0.5" y="0.5" width="679" height="351" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="22" y="92" font-size="15" font-weight="700" fill="#1f2328" text-anchor="start">CHIME</text>
+<text x="22" y="110" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="start">terminal 2</text>
+<text x="128" y="83" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="end">5 V</text>
+<text x="128" y="123" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="end">0 V</text>
+<text x="22" y="172" font-size="15" font-weight="700" fill="#1f2328" text-anchor="start">FLOOR</text>
+<text x="22" y="190" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="start">terminal 4</text>
+<text x="128" y="163" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="end">5 V</text>
+<text x="128" y="203" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="end">0 V</text>
+<text x="22" y="249" font-size="15" font-weight="700" fill="#1f2328" text-anchor="start">Home</text>
+<text x="22" y="266" font-size="15" font-weight="700" fill="#1f2328" text-anchor="start">Assistant</text>
+<rect x="134" y="18" width="255.4" height="316" rx="10" fill="#f6f8fa"/>
+<text x="261.7" y="45" font-size="18" font-weight="700" fill="#1f2328" text-anchor="middle">Street bell</text>
+<path d="M142.0,118.0 L381.4,118.0" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M142.0,198.0 L381.4,198.0" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M142.0,118.0 L167.2,118.0 L167.2,78.0 L188.2,78.0 L188.2,118.0 L381.4,118.0" fill="none" stroke="#2370cd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M142.0,158.0 L381.4,158.0" fill="none" stroke="#e0620f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="171.4" y="236" width="168" height="30" rx="5" fill="#2370cd"/>
+<text x="255.4" y="256" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Doorbell Main</text>
+<path d="M142.0,290.0 L381.4,290.0" fill="none" stroke="#59636e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M142.0,290.0 L142.0,295.0" fill="none" stroke="#59636e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="145" y="311" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="middle">0 s</text>
+<path d="M184.0,290.0 L184.0,295.0" fill="none" stroke="#59636e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="184" y="311" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="middle">1</text>
+<path d="M226.0,290.0 L226.0,295.0" fill="none" stroke="#59636e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="226" y="311" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="middle">2</text>
+<path d="M268.0,290.0 L268.0,295.0" fill="none" stroke="#59636e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="268" y="311" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="middle">3</text>
+<path d="M310.0,290.0 L310.0,295.0" fill="none" stroke="#59636e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="310" y="311" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="middle">4</text>
+<path d="M352.0,290.0 L352.0,295.0" fill="none" stroke="#59636e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="352" y="311" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="middle">5 s</text>
+<rect x="404" y="18" width="255.4" height="316" rx="10" fill="#f6f8fa"/>
+<text x="531.7" y="45" font-size="18" font-weight="700" fill="#1f2328" text-anchor="middle">Apartment bell</text>
+<path d="M412.0,118.0 L651.4,118.0" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M412.0,198.0 L651.4,198.0" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="439.3" y="70" width="168" height="56" rx="4" fill="#e2e6ea"/>
+<text x="445.3" y="86" font-size="12.5" font-weight="600" fill="#59636e" text-anchor="start">ignored</text>
+<path d="M437.2,216.0 L504.4,216.0" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M437.2,211.0 L437.2,221.0" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M504.4,211.0 L504.4,221.0" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="511.4" y="220" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">1.6 s</text>
+<path d="M412.0,118.0 L504.4,118.0 L504.4,78.0 L525.4,78.0 L525.4,118.0 L651.4,118.0" fill="none" stroke="#2370cd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M412.0,158.0 L437.2,158.0 L437.2,198.0 L454.0,198.0 L454.0,158.0 L651.4,158.0" fill="none" stroke="#e0620f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="439.3" y="236" width="168" height="30" rx="5" fill="#e0620f"/>
+<text x="523.3" y="256" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Doorbell Apartment</text>
+<path d="M412.0,290.0 L651.4,290.0" fill="none" stroke="#59636e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M412.0,290.0 L412.0,295.0" fill="none" stroke="#59636e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="415" y="311" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="middle">0 s</text>
+<path d="M454.0,290.0 L454.0,295.0" fill="none" stroke="#59636e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="454" y="311" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="middle">1</text>
+<path d="M496.0,290.0 L496.0,295.0" fill="none" stroke="#59636e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="496" y="311" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="middle">2</text>
+<path d="M538.0,290.0 L538.0,295.0" fill="none" stroke="#59636e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="538" y="311" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="middle">3</text>
+<path d="M580.0,290.0 L580.0,295.0" fill="none" stroke="#59636e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="580" y="311" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="middle">4</text>
+<path d="M622.0,290.0 L622.0,295.0" fill="none" stroke="#59636e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="622" y="311" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="middle">5 s</text>
+</svg>

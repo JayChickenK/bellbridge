@@ -35,7 +35,10 @@ by [quhfan.de](https://quhfan.de/post/ritto-twinbus-7630-smart-home-assistant/) 
 | 6 | GND | GND (1 or 6, one is enough) |
 
 J1's pins from right to left (top view, wire openings at the bottom) are DOOR, CHIME,
-FLOOR, GND, as printed above the terminal.
+FLOOR, GND, as printed above the terminal. The Ritto side of this picture is schematic; go by
+the numbers, not by the order:
+
+![Wiring between BellBridge and the Ritto 7630](images/connections.svg)
 
 ## Steps
 

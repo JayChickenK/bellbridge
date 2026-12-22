@@ -1,7 +1,7 @@
 # BellBridge test report
 
 Bring-up and acceptance tests for a manufactured board. Fill in the **Result** column as
-you go, then copy the summary into the [main README](../README.md#test-results).
+you go, then add the result to the [main README](../README.md).
 
 <!-- TODO: fill in -->
 

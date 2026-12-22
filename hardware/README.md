@@ -20,12 +20,20 @@ edits made only in KiCad are overwritten by the next run.
 - **USB-C** at the bottom edge, below the module, opening downward. As in HRO's drawing, the
   receptacle front sits 0.46 mm past the board edge.
 - **Screw terminal J1** at the bottom edge, right of USB-C. Its wire openings face downward
-  and the body overhangs the edge by 0.9 mm. At 8.4 mm, J1 is the tallest part; the module
-  is about 2.4 mm.
+  and the body overhangs the edge by 0.9 mm. At 8.4 mm, J1 is the tallest part; the
+  USB-C receptacle is 3.3 mm high, the module about 2.4 mm.
 - **Two grounds:** `GND_MCU` (USB, module) and `GND_BUS` (intercom) are never joined. An
   L-shaped 1.6 mm copper-free barrier on both layers separates all copper of the two sides,
   ground pours included. The optocouplers stand across it.
 - **+24 V is not connected.** There is no pad and no net for it.
+
+| Top (render) | Bottom (render) |
+| --- | --- |
+| ![BellBridge top side](../docs/images/render-top.png) | ![BellBridge bottom side](../docs/images/render-bottom.png) |
+
+In these KiCad renders, the USB-C receptacle and the screw terminal are simplified models
+drawn to their datasheet dimensions; the other parts use the 3D models from KiCad's and
+Espressif's libraries.
 
 ```
 USB-C ─ USBLC6-2P6 ─ ESP32-C6-MINI-1        D+/D− run through U3 to the module
@@ -304,6 +312,9 @@ python-drc 0
 kicad-drc violations 0 unconnected 0 {}
 zip .../pcbway/bellbridge-v2.0-pcbway.zip
 ```
+
+After a layout change, also run `python docs/images/draw.py` from the repository's top folder.
+It redraws the three pictures of the main README from the board.
 
 ## Design verification (v2.0)
 

@@ -63,8 +63,9 @@ The raw inputs and the opener output are internal and not exposed.
    ```
    `esptool` switches the module into download mode over USB by itself; BellBridge has no
    buttons. If no port is found or flashing fails: unplug the board, bridge the two bare
-   pads on the back, **TP1 (BOOT)** and **TP2 (GND)**, with tweezers, plug the cable in,
-   remove the tweezers and try again. If the board does not start after flashing, unplug
+   pads on the back, **TP1 (BOOT)** and **TP2 (GND)**
+   ([picture](../docs/images/render-bottom.png)), with tweezers, plug the cable in, remove the
+   tweezers and try again. If the board does not start after flashing, unplug
    it and plug it in again.
 5. In Home Assistant the device appears under *Settings → Devices & services*. Enter
    the API key from `secrets.yaml` when asked.

@@ -1,5 +1,24 @@
 # Changelog
 
+## Versions at a glance
+
+All versions have the same circuit, terminal order and GPIOs, and the firmware in this branch
+runs on all of them. Do not use the copy in the v1.0 files: its bell logic has a bug that v1.1
+fixed. Only v1.0 has been built so far (photo below).
+
+| | v2.0 (current) | [v1.15](https://github.com/JayChickenK/bellbridge/tree/v1.15), [v1.14](https://github.com/JayChickenK/bellbridge/tree/v1.14), [v1.13](https://github.com/JayChickenK/bellbridge/tree/v1.13), [v1.12](https://github.com/JayChickenK/bellbridge/tree/v1.12) and [v1.1](https://github.com/JayChickenK/bellbridge/tree/v1.1) | [v1.0](https://github.com/JayChickenK/bellbridge/tree/v1.0) |
+| --- | --- | --- | --- |
+| Board | 27.5 × 22.8 mm; 28.0 mm tall with the antenna | 26.2 × 27.5 mm; 31.4 mm wide with the antenna | 36.4 × 31.5 mm |
+| Antenna | past the top edge, as Espressif recommends | past the left edge, as Espressif recommends | on the board, at its edge |
+| USB-C | bottom edge, beside the terminal; HRO's recommended land | top edge, HRO's recommended land | left edge, KiCad's land |
+| Terminal | bottom edge, wires leave downward; DORABO, 2.54 mm, 26–18 AWG | right edge; DORABO, 2.54 mm, 26–18 AWG | KANGNEX, 3.81 mm, 26–16 AWG |
+| USB ESD array | USBLC6-2P6 in the D+/D− path | USBLC6-2P6 in the D+/D− path | USBLC6-2SC6 on side branches |
+| Optocouplers | TLP293 (SO4, 1.27 mm pitch) | LTV-357T (SO-4) | LTV-817S (SMDIP-4) with a milled slot |
+| Passives | 0402, the 10/22 µF capacitors 0603; R2/R3 in 0805, 0.5 W | 0603; R2/R3 in 1210, 0.5 W | 0805; R2/R3 in 2512, 1 W |
+| Download mode, reset | test pads on the back, replug USB | test pads on the back, replug USB | BOOT and RESET buttons |
+
+<img src="docs/images/v1.0-assembled-top.jpg" width="360" alt="BellBridge v1.0, assembled, from above">
+
 ## [2.0] - 2026-11-25, parts list updated 2026-12-21
 
 <!-- TODO after testing: add a line about the test result. -->
