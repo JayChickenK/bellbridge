@@ -51,9 +51,9 @@ signals with an oscilloscope.
 <!-- TODO after building: show photos of v2.1 here instead of the render, e.g.
 docs/images/assembled-top.jpg and docs/images/installed.jpg -->
 
-| v2.1 (render) | v1.0, the only version built so far |
+| v2.1 (computer render, not a photo) | v1.0, the only version built so far (photo) |
 | --- | --- |
-| ![BellBridge v2.1 with all parts, render](docs/images/render-assembled.png) | ![BellBridge v1.0, assembled](docs/images/v1.0-assembled-angle.jpg) |
+| ![BellBridge v2.1 with all parts, computer render](docs/images/render-assembled.jpg) | ![BellBridge v1.0, assembled](docs/images/v1.0-assembled-angle.jpg) |
 
 | | BellBridge v2.1 |
 | --- | --- |

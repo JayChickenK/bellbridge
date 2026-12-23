@@ -28,13 +28,14 @@ KiCad are overwritten by the next run.
   ground pours included. The optocouplers stand across it.
 - **+24 V is not connected.** There is no pad and no net for it.
 
-| Top (render) | Bottom (render) |
+| Top (computer render) | Bottom (computer render) |
 | --- | --- |
-| ![BellBridge top side](../docs/images/render-top.png) | ![BellBridge bottom side](../docs/images/render-bottom.png) |
+| ![BellBridge top side](../docs/images/render-top.jpg) | ![BellBridge bottom side](../docs/images/render-bottom.jpg) |
 
-In these KiCad renders, the USB-C receptacle and the screw terminal are simplified models
-drawn to their datasheet dimensions; the other parts use the 3D models from KiCad's and
-Espressif's libraries.
+These are computer renders made from the v2.1 board data, not photos. The screw terminal is
+modelled from DORABO's drawing; the other parts are 3D models from KiCad's and Espressif's
+libraries (CC BY-SA 4.0). KiCad has no model of HRO's USB-C receptacle, so GCT's very similar
+USB4105 stands in for it. The printing on the parts is simplified.
 
 ```
 USB-C ─ USBLC6-2P6 ─ ESP32-C6-MINI-1        D+/D− run through U3 to the module
