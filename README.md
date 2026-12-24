@@ -6,6 +6,10 @@ BellBridge is a small ESP32-C6 board that connects to four terminals of the indo
 It tells the apartment bell from the street bell and can open the street door, all locally
 through [ESPHome](https://esphome.io/), with no cloud. PCBWay assembles it completely.
 
+**[Download v2.1](https://github.com/JayChickenK/bellbridge/releases/tag/v2.1)** (order files) ·
+[Before you start](#before-you-start) · [Build your own](#build-your-own) ·
+[Changelog](CHANGELOG.md)
+
 <p align="center">
   <img src="docs/images/connections.svg" width="720" alt="Wiring: BellBridge DOOR to Ritto terminal 5, CHIME to 2, FLOOR to 4, GND to 1 (6 is the same). Terminal 3 (+24 V) is never connected. A USB supply powers the board, and Home Assistant shows Doorbell Main, Doorbell Apartment and an Open Door button over Wi-Fi.">
 </p>
@@ -15,8 +19,8 @@ through [ESPHome](https://esphome.io/), with no cloud. PCBWay assembles it compl
 > **Built and tested:** v2.1 on a Ritto 7630 (YYYY-MM-DD), see the [test report](docs/testing.md).
 -->
 > [!WARNING]
-> **Not tested yet:** v2.1 is designed and checked, but no v2.1 board has been built. See the
-> [changelog](CHANGELOG.md).
+> **Not tested on an intercom yet.** One v1.0 board has been built; it starts and connects to
+> Wi-Fi. v2.1 is designed and checked, but no v2.1 board has been built.
 
 ## What you get
 
@@ -66,9 +70,23 @@ docs/images/assembled-top.jpg and docs/images/installed.jpg -->
 The circuit, the parts list and the design checks are in
 [hardware/README.md](hardware/README.md).
 
+## Before you start
+
+- **Your handset:** BellBridge is made for the Ritto 7630. The guides describe the board HW:16
+  (printed on it); the older HW:15 has its contacts in the same places. Other Ritto handsets
+  have not been checked.
+- **Soldering:** BellBridge comes fully assembled, but its four wires have to be soldered to
+  bare contacts inside the handset.
+- **At the intercom:** 2.4 GHz Wi-Fi, and a 5 V USB supply with a USB-C cable.
+- **Software:** [Home Assistant](https://www.home-assistant.io/) with ESPHome.
+- **Cost:** one assembled v1.0 board cost $48.33 at PCBWay, shipping included. v2.1 has not been
+  ordered yet.
+- **Rented flat:** the intercom usually belongs to the building, so ask before you modify it.
+
 ## Build your own
 
-1. **Order** the assembled board: [docs/ordering.md](docs/ordering.md).
+1. **Order** the assembled board with the [v2.1 order files](https://github.com/JayChickenK/bellbridge/releases/tag/v2.1):
+   [docs/ordering.md](docs/ordering.md).
 2. **Flash** the firmware over USB-C: [firmware/README.md](firmware/README.md).
 3. **Test** it on the bench: [docs/testing.md](docs/testing.md).
 4. **Install** it at the intercom: [docs/installation.md](docs/installation.md). Never connect
@@ -99,5 +117,4 @@ its [release](https://github.com/JayChickenK/bellbridge/releases).
 
 [MIT License](LICENSE); the notice of ritto-esp is kept there and in the firmware file. Ritto
 and TwinBus are trademarks of their respective owners. This project is not affiliated with or
-endorsed by them. You build and install it at your own risk. In a rented flat, the intercom
-usually belongs to the building, so ask before you modify it.
+endorsed by them. You build and install it at your own risk.

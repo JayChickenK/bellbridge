@@ -1,7 +1,9 @@
 # Ordering BellBridge from PCBWay
 
-All order files are in [`hardware/pcbway/`](../hardware/pcbway/), and `generate.py`
-rebuilds them (see [hardware/README.md](../hardware/README.md#regenerating)).
+Download the order files from the [v2.1 release](https://github.com/JayChickenK/bellbridge/releases/tag/v2.1);
+there the names of the BOM and the CPL start with `bellbridge-v2.1-`. The same files are in
+[`hardware/pcbway/`](../hardware/pcbway/), and `generate.py` rebuilds them (see
+[hardware/README.md](../hardware/README.md#regenerating)).
 
 | Upload | File |
 | --- | --- |
@@ -120,5 +122,10 @@ module U1 had 3,932 pieces, every other line more than 28,000.
 Stock can change within hours, and PCBWay also buys through its own channels. If they report
 a shortage, approve only equivalents as listed above, or supply the part yourself.
 
-<!-- TODO after ordering: note what you ordered (quantity, finish), price, lead time, and any
-questions PCBWay's engineers asked, so others can order the same way. -->
+## Price
+
+One assembled v1.0 board cost $48.33 at PCBWay in 2026, shipping included. v2.1 has not been
+ordered yet, so its price may differ.
+
+<!-- TODO after ordering v2.1: note what you ordered (quantity, finish), price, lead time, and
+any questions PCBWay's engineers asked, so others can order the same way. -->

@@ -5,7 +5,8 @@
 All versions have the same terminal order and GPIOs, and the firmware in this branch runs on
 all of them. Do not use the copy in the v1.0 files: its bell logic has a bug that v1.1 fixed.
 Build v2.1, or give an earlier board v2.1's values for the resistors R2–R5. Only v1.0 has been
-built so far (photo below).
+built so far (photo below). It starts and connects to Wi-Fi, but has not been tested on an
+intercom yet.
 
 | | v2.1 (current) and [v2.0](https://github.com/JayChickenK/bellbridge/tree/v2.0) | [v1.15](https://github.com/JayChickenK/bellbridge/tree/v1.15), [v1.14](https://github.com/JayChickenK/bellbridge/tree/v1.14), [v1.13](https://github.com/JayChickenK/bellbridge/tree/v1.13), [v1.12](https://github.com/JayChickenK/bellbridge/tree/v1.12) and [v1.1](https://github.com/JayChickenK/bellbridge/tree/v1.1) | [v1.0](https://github.com/JayChickenK/bellbridge/tree/v1.0) |
 | --- | --- | --- | --- |
@@ -262,8 +263,7 @@ silkscreen reads "BellBridge v1.12".
 
 ## [1.1] - 2026-10-31
 
-<!-- TODO after testing: add a line about the test result. If v1.0 was never built, say
-so under [1.0]. -->
+<!-- TODO after testing: add a line about the test result. -->
 
 Released before the first board was built and tested. A smaller board with the same
 circuit and terminal order: 26.2 × 27.5 mm, and 31.4 × 27.5 mm with the module's antenna,
@@ -326,10 +326,13 @@ which sticks out past the left edge. v1.0 was 36.4 × 31.5 mm (now 25 % less ove
 
 ## [1.0] - 2026-10-31
 
-<!-- TODO after testing: add a line about the test result. -->
-
 First revision meant for manufacturing, released before the first board was built and
 tested. During development it was called KLEIN3. v1.1 is its smaller follow-up.
+
+Built: one board, assembled by PCBWay ($48.33 including shipping). It starts and connects to
+Wi-Fi. The bells and the door opener have not been tested with it yet.
+
+<!-- TODO after testing on the intercom: add the result. -->
 
 ### Changed in the final review before ordering
 
